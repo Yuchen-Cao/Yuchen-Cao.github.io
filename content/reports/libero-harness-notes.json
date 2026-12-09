@@ -1,0 +1,39 @@
+[
+  {
+    "match": "在 Codex 持久化会话中打开可选的 Python、图像裁剪与几何工具",
+    "kind": "原报告数据",
+    "text": "Astranomy §3.2.1：开启工具后全部 150 个 episode 均调用了 Python，平均每条 19.7 次，但 30 题子集成功率仅从 86.0%（129/150）变到 88.0%（132/150）。",
+    "url": "https://research.nvidia.com/labs/srl/projects/astranomy/#tool-call"
+  },
+  {
+    "match": "在 LIBERO-90 上搭建了一个极简的裸 API 闭环",
+    "kind": "实验严格控制",
+    "text": "三组均采用同一批 `init_state=10`、`seed` 与 `OSC_POSE` 控制器；所有 `check_success()` 在每个 20 Hz 控制步独立判定，一旦满足条件立即终止。",
+    "url": "https://yuchen-cao.github.io/writing/astra-robotics/"
+  },
+  {
+    "match": "不包含任何物体真值坐标、深度图或接触传感器",
+    "kind": "关键边界",
+    "text": "几何 JSON 中的 `finger_pad_centers_world_m` 与 `camera_to_world_R_opengl` 只反映机器人自身的正向运动学状态；环境里的碗、黄油盒、煎锅坐标完全不泄露给模型。"
+  },
+  {
+    "match": "每组 90 题均在完全一致的初始状态",
+    "kind": "为什么看 false_done",
+    "text": "当模型输出 `done` 但 `check_success()` 未通过时记为 `false_done`。在默认组 37 道失败题里，有 25 题（67.6%）死于过早自信误报，而非步数耗尽。"
+  },
+  {
+    "match": "把一个本来要“先抓后看”的开环盲试",
+    "kind": "误差反馈的配合",
+    "text": "因为 `OSC_POSE` 会在 `8–40` 步内插值移动，长距离位姿请求往往未能一步到位；加上几何 JSON 后，下轮返回的 `actual_state7` 与物体三角测量结果都在同一个世界米制坐标里。"
+  },
+  {
+    "match": "在 Task 03 和 Task 40 上",
+    "kind": "算力直觉",
+    "text": "裸 API 仅传 256×256 原图与最近一帧历史（约 4 张图），每条轨迹平均仅消耗 64k–125k token——不到 Codex 版 Agentic Policy（30.9M token / episode）的 1/300。"
+  },
+  {
+    "match": "当然，Python 工具并不是稳赚不赔的银弹",
+    "kind": "回退边界 · Task 73",
+    "text": "典型回退是 **Task 73（把书放进收纳盒前格）**：加几何组 9 步决策 / 256 步成功；加几何+Python 组在步 170 算出格口射线距仅 `0.76 mm`、重投影误差 `0.12 / 0.20 px`，却在张爪瞬间把书留在格边，于步 280 误报 `false_done`。"
+  }
+]

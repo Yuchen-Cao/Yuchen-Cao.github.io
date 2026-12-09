@@ -17,9 +17,12 @@
 .rvc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; }
 .rvc-card { min-width: 0; margin: 0; padding: 0; }
 .rvc-card-heading { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin: 0 0 .35rem; }
+.rvc-card-title { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; min-width: 0; }
 .report .rvc-card-heading h5 { margin: 0; font: 650 .73rem/1.5 var(--sans, sans-serif); }
 .rvc-strategy-0 .rvc-card-heading h5 { color: var(--accent); }
 .rvc-strategy-1 .rvc-card-heading h5 { color: var(--warm); }
+.rvc-strategy-2 .rvc-card-heading h5 { color: var(--ef-blue, var(--accent)); }
+.rvc-card-metrics { margin: .35rem 0 0; font: .6rem/1.45 var(--mono, monospace); color: var(--muted); }
 .rvc-video-meta { display: flex; align-items: center; gap: .35rem; color: var(--muted); font: .55rem/1 var(--mono, monospace); }
 .rvc-open { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; padding: 3px; border: 0; border-radius: 3px; color: var(--muted); background: transparent; cursor: pointer; }
 .rvc-open:hover { background: var(--accent-soft); color: var(--accent); }

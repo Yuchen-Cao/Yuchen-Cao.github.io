@@ -1,0 +1,67 @@
+{
+  "files": [
+    {
+      "file": "task16_baseline.mp4",
+      "poster": "task16_baseline.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 31.15
+    },
+    {
+      "file": "task16_geometry.mp4",
+      "poster": "task16_geometry.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 11.45
+    },
+    {
+      "file": "task16_geometry_code.mp4",
+      "poster": "task16_geometry_code.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 10.05
+    },
+    {
+      "file": "task03_baseline.mp4",
+      "poster": "task03_baseline.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 45.05
+    },
+    {
+      "file": "task03_geometry.mp4",
+      "poster": "task03_geometry.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 24.2
+    },
+    {
+      "file": "task03_geometry_code.mp4",
+      "poster": "task03_geometry_code.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 19.9
+    },
+    {
+      "file": "task40_baseline.mp4",
+      "poster": "task40_baseline.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 19.75
+    },
+    {
+      "file": "task40_geometry.mp4",
+      "poster": "task40_geometry.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 30.2
+    },
+    {
+      "file": "task40_geometry_code.mp4",
+      "poster": "task40_geometry_code.jpg",
+      "width": 512,
+      "height": 256,
+      "duration": 8.8
+    }
+  ]
+}

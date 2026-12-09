@@ -1,0 +1,47 @@
+{
+  "1": {
+    "short": "NVIDIA Research",
+    "title": "Astranomy: An Empirical Study of GPT-6 Astra as a Native Robot Policy",
+    "url": "https://research.nvidia.com/labs/srl/projects/astranomy/",
+    "authors": "Jenai Xuning Yang, Ashna Khetan, and Shun Zhang",
+    "venue": "CoRL LBR",
+    "year": "2026"
+  },
+  "2": {
+    "short": "Cao, Yuchen",
+    "title": "Astra’s Robotics Exam: How Close Are General-Purpose Models to Becoming Robot Brains?",
+    "url": "https://yuchen-cao.github.io/writing/astra-robotics-en/",
+    "authors": "Yuchen Cao",
+    "year": "2026"
+  },
+  "3": {
+    "short": "Liu et al.",
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "url": "https://arxiv.org/abs/2306.03310",
+    "authors": "Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter Stone",
+    "venue": "NeurIPS",
+    "year": "2023"
+  },
+  "4": {
+    "short": "SenseNova",
+    "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
+    "url": "https://www.sensenova.ai/has-gpt-6-astra-achieved-embodied-intelligence",
+    "authors": "SenseNova",
+    "year": "2026"
+  },
+  "5": {
+    "short": "Anthropic",
+    "title": "Claude plays robotics",
+    "url": "https://www.anthropic.com/research/claude-plays-robotics",
+    "authors": "Shmuel Berman, Michael Ilie, Jia Deng, and Daniel Freeman",
+    "year": "2026"
+  },
+  "6": {
+    "short": "Liang et al.",
+    "title": "Code as Policies: Language Model Programs for Embodied Control",
+    "url": "https://arxiv.org/abs/2209.07753",
+    "authors": "Jacky Liang, Wenlong Huang, Fei Xia, Peng Xu, Karol Hausman, Brian Ichter, Pete Florence, and Andy Zeng",
+    "venue": "ICRA",
+    "year": "2023"
+  }
+}

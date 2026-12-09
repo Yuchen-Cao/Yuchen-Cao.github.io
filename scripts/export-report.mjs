@@ -2,24 +2,41 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Run after the site build: node scripts/export-report.mjs [output-html]
+// Run after the site build: node scripts/export-report.mjs [--slug <slug>] [--embed-posters] [output-html]
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const input = path.join(dist, "writing/astra-robotics/index.html");
 const siteOrigin = "https://Yuchen-Cao.github.io";
-const articleUrl = `${siteOrigin}/writing/astra-robotics/`;
-const defaultOutput = path.resolve(root, "../outputs/astra-report/astra-robotics-preview.html");
-const downloadOutput = path.join(dist, "astra-robotics-preview.html");
 const args = process.argv.slice(2);
 
 if (args.includes("--help") || args.includes("-h")) {
-  console.log("Usage: node scripts/export-report.mjs [output-html]\nBuild the site first. Also writes dist/astra-robotics-preview.html.");
+  console.log("Usage: node scripts/export-report.mjs [--slug <slug>] [--embed-posters] [output-html]\nBuild the site first.");
   process.exit(0);
 }
-if (args.length > 1 || args[0]?.startsWith("--")) {
+
+let slug = "astra-robotics";
+let embedPosters = false;
+const positional = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === "--slug") {
+    slug = args[++i];
+    if (!slug) throw new Error("--slug requires a value.");
+  } else if (args[i] === "--embed-posters") {
+    embedPosters = true;
+  } else if (args[i].startsWith("--")) {
+    throw new Error(`Unknown option: ${args[i]}. Use --help for usage.`);
+  } else {
+    positional.push(args[i]);
+  }
+}
+if (positional.length > 1) {
   throw new Error("Expected at most one output HTML path. Use --help for usage.");
 }
-const output = args[0] ? path.resolve(args[0]) : defaultOutput;
+const input = path.join(dist, `writing/${slug}/index.html`);
+const articleUrl = `${siteOrigin}/writing/${slug}/`;
+const outFolder = slug === "astra-robotics" ? "astra-report" : slug;
+const defaultOutput = path.resolve(root, `../outputs/${outFolder}/${slug}-preview.html`);
+const downloadOutput = path.join(dist, `${slug}-preview.html`);
+const output = positional[0] ? path.resolve(positional[0]) : defaultOutput;
 if ([output, downloadOutput].includes(input)) {
   throw new Error("The export must not overwrite the built article.");
 }
@@ -121,10 +138,21 @@ async function transformTag(tag) {
     }
   }
   if (/^<(?:video|source)\b/i.test(tag)) {
-    // Keep large rollout files hosted; the portable HTML uses durable site URLs.
+    // Keep large rollout files hosted; optionally inline poster thumbnails for standalone demos.
     for (const name of ['src', 'data-src', 'poster']) {
       const reference = attribute(tag, name);
-      if (localFile(reference)) tag = replaceAttribute(tag, name, new URL(reference, articleUrl).href);
+      const filename = localFile(reference);
+      if (!filename) continue;
+      if (name === 'poster' && embedPosters) {
+        const mime = mimeTypes[path.extname(filename).toLowerCase()];
+        if (mime) {
+          const data = await readAsset(filename);
+          stats.images++;
+          tag = replaceAttribute(tag, name, `data:${mime};base64,${data.toString("base64")}`);
+          continue;
+        }
+      }
+      tag = replaceAttribute(tag, name, new URL(reference, articleUrl).href);
     }
     return tag;
   }

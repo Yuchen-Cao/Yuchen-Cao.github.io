@@ -1,18 +1,77 @@
 import { readFileSync } from 'node:fs';
 import { renderFigure } from './report-figures.mjs';
+import { renderLiberoFigure } from './libero-figures.mjs';
 import { renderVideoCases } from './report-cases.mjs';
 import { englishReportTitle } from './report-locales.mjs';
 
 const escape = (s = '') => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+const REPORT_CONFIGS = {
+  astra: {
+    refsPrefix: 'astra-references',
+    notesPrefix: 'astra-notes',
+    eyebrow: 'RESEARCH ESSAY <span>·</span> EMBODIED INTELLIGENCE',
+    takeawaysRange: '01—06',
+    heroTitle: tr => tr('Astra’s Robotics Exam<span>How Close Are General-Purpose Models<br class="desktop-break"> to Becoming Robot Brains?</span>', 'Astra Robotics 大考<span>大模型离真正的机器人大脑<br class="desktop-break">还有多远？</span>'),
+    sectionLabels: isEnglish => isEnglish
+      ? ['Overview · Three approaches', '01 · ICL and exploration budgets', '02 · The limits of general-purpose control', '03 · Anatomy of a policy', '04 · Generalization in trajectories', '05 · The constraints of physical time', '06 · Converging paths?']
+      : ['Overview · 三种策略','01 · ICL 与探索预算','02 · 通用控制的边界','03 · Policy 的系统解剖','04 · 轨迹中的泛化','05 · 物理时间的约束','06 · 殊途同归？'],
+    sourceChips: (refs) => [
+      { label: '01 SenseNova ↗', url: refs[1].url },
+      { label: '02 Galbot ↗', url: refs[2].url },
+      { label: '03 Astranomy ↗', url: refs[3].url },
+    ],
+    bibtex: ({ date, url }) => `@misc{cao2026astrarobotics,
+  author = {Cao, Yuchen},
+  title = {{${englishReportTitle}}},
+  year = {2026},
+  month = oct,
+  date = {${date}},
+  url = {https://yuchen-cao.github.io${url}}
+}`,
+    renderFig: (number, language, inline, tr) => {
+      if (number === 6) {
+        return `<figure lang="en" class="failure-gallery" id="figure-6"><span class="figure-kicker">FIG. 06 · FAILURE CASES</span><h4 lang="en">Failures that persist with more budget</h4><button class="figure-zoom" type="button" data-figure-zoom aria-label="Enlarge failure cases"><img src="/assets/astra-report/failure-cases.png" loading="lazy" alt="SenseNova failure cases: physical verification, recovery from irreversible actions, and long-horizon progress"></button><figcaption><b>${tr('Figure', '图')} 6.</b> ${tr('SenseNova failure cases. From left to right: verifying physical states, recovering after irreversible actions, and preserving progress over long horizons. Arrows indicate key states before and after execution. These failures can persist even with ICL and expanded budgets. Source:', 'SenseNova 的失败案例：从左到右依次为物理状态验证、不可逆动作后的恢复，以及长时程任务中的进度保持。箭头指向执行前后的关键状态；即使提供 ICL 与扩展预算，仍可能发生这些失败。来源：')} ${inline('[1]')}${tr('.', '。')}</figcaption><dialog class="figure-lightbox" aria-label="Failure cases"><button type="button" data-figure-close aria-label="Close enlarged image">Close ×</button><img src="/assets/astra-report/failure-cases.png" alt="Three categories of SenseNova failure cases"></dialog></figure>`;
+      }
+      return renderFigure(number, language);
+    },
+  },
+  'libero-harness': {
+    refsPrefix: 'libero-harness-references',
+    notesPrefix: 'libero-harness-notes',
+    eyebrow: 'RESEARCH ESSAY <span>·</span> EMBODIED HARNESS',
+    takeawaysRange: '01—05',
+    heroTitle: tr => tr('Beyond Codex<span>How Embodied Harnesses Actually Use<br class="desktop-break"> Geometry and Python with Astra</span>', '剥离 Codex 之后<span>具身 Harness 究竟如何用几何<br class="desktop-break">与 Python 辅助 Astra？</span>'),
+    sectionLabels: isEnglish => isEnglish
+      ? ['Overview · Why revisit tools?', '01 · Setup & LIBERO-90 results', '02 · Geometry as metric compass', '03 · Python as active perception', '04 · Side-by-side rollouts', '05 · Reconciling Astranomy & limits']
+      : ['Overview · 问题缘起', '01 · 实验设计与总体结果', '02 · 几何标定与位移精度', '03 · Python 工具的真实作用', '04 · 三个代表性轨迹对照', '05 · 回到 Astranomy 与边界'],
+    sourceChips: (refs, isEnglish) => [
+      { label: '01 Astranomy ↗', url: refs[1].url },
+      { label: isEnglish ? '02 Previous Essay ↗' : '02 上一篇评测 ↗', url: refs[2].url },
+      { label: '03 LIBERO ↗', url: refs[3].url },
+    ],
+    bibtex: ({ date, url }) => `@misc{cao2026libero_harness,
+  author = {Cao, Yuchen},
+  title = {{Beyond Codex: How Embodied Harnesses Actually Use Geometry and Python with Astra}},
+  year = {2026},
+  month = dec,
+  date = {${date}},
+  url = {https://yuchen-cao.github.io${url}}
+}`,
+    renderFig: (number, language) => renderLiberoFigure(number, language),
+  },
+};
+
 export function renderReport(post, { languageSwitch = '' } = {}) {
+  const reportId = post.reportId || 'astra';
+  const cfg = REPORT_CONFIGS[reportId];
+  if (!cfg) throw new Error(`Unknown reportId: ${reportId}`);
   const isEnglish = post.lang === 'en';
   const language = isEnglish ? 'en' : 'zh-CN';
   const tr = (en, zh) => isEnglish ? en : zh;
-  const refs = JSON.parse(readFileSync(new URL(`../content/reports/astra-references${isEnglish ? '-en' : ''}.json`, import.meta.url), 'utf8'));
-  const notes = JSON.parse(readFileSync(new URL(`../content/reports/astra-notes${isEnglish ? '-en' : ''}.json`, import.meta.url), 'utf8'));
-  const sectionLabels = isEnglish
-    ? ['Overview · Three approaches', '01 · ICL and exploration budgets', '02 · The limits of general-purpose control', '03 · Anatomy of a policy', '04 · Generalization in trajectories', '05 · The constraints of physical time', '06 · Converging paths?']
-    : ['Overview · 三种策略','01 · ICL 与探索预算','02 · 通用控制的边界','03 · Policy 的系统解剖','04 · 轨迹中的泛化','05 · 物理时间的约束','06 · 殊途同归？'];
+  const refs = JSON.parse(readFileSync(new URL(`../content/reports/${cfg.refsPrefix}${isEnglish ? '-en' : ''}.json`, import.meta.url), 'utf8'));
+  const notes = JSON.parse(readFileSync(new URL(`../content/reports/${cfg.notesPrefix}${isEnglish ? '-en' : ''}.json`, import.meta.url), 'utf8'));
+  const sectionLabels = cfg.sectionLabels(isEnglish);
   const counts = {}, backrefs = {}, seen = new Set(), toc = [];
   let section = -1, paragraphIndex = 0;
   function registerCitation(n) {
@@ -57,7 +116,7 @@ export function renderReport(post, { languageSwitch = '' } = {}) {
         continue;
       }
       if (note.figure) {
-        side += `<details class="margin-supplement" open><summary>${escape(note.kind)}</summary><div class="margin-supplement-body"><p>${inline(note.text)}</p>${citeFigure(renderFigure(note.figure, language))}</div></details>`;
+        side += `<details class="margin-supplement" open><summary>${escape(note.kind)}</summary><div class="margin-supplement-body"><p>${inline(note.text)}</p>${citeFigure(cfg.renderFig(note.figure, language, inline, tr))}</div></details>`;
         continue;
       }
       if (note.references) {
@@ -89,18 +148,29 @@ export function renderReport(post, { languageSwitch = '' } = {}) {
       if (line === ':::takeaways') {
         const body=[]; i++; while(i<lines.length && lines[i].trim()!==':::')body.push(lines[i++]); i++;
         const ps=body.join('\n').split(/\n\s*\n/).filter(Boolean);
-        out.push(row(`<section class="takeaways" id="takeaways"><div class="callout-kicker"><span>THE BIG PICTURE</span><span>01—06</span></div><h2>Key takeaways <span>& insights</span></h2><ol>${ps.map(p=>`<li>${inline(p)}</li>`).join('')}</ol></section>`,body.join('\n')));
+        out.push(row(`<section class="takeaways" id="takeaways"><div class="callout-kicker"><span>THE BIG PICTURE</span><span>${cfg.takeawaysRange}</span></div><h2>Key takeaways <span>& insights</span></h2><ol>${ps.map(p=>`<li>${inline(p)}</li>`).join('')}</ol></section>`,body.join('\n')));
         continue;
       }
       const fig=line.match(/^:::figure (\d+)$/);
       if(fig) {
         const number=Number(fig[1]);
-        const failureHtml=number===6?`<figure lang="en" class="failure-gallery" id="figure-6"><span class="figure-kicker">FIG. 06 · FAILURE CASES</span><h4 lang="en">Failures that persist with more budget</h4><button class="figure-zoom" type="button" data-figure-zoom aria-label="Enlarge failure cases"><img src="/assets/astra-report/failure-cases.png" loading="lazy" alt="SenseNova failure cases: physical verification, recovery from irreversible actions, and long-horizon progress"></button><figcaption><b>${tr('Figure', '图')} 6.</b> ${tr('SenseNova failure cases. From left to right: verifying physical states, recovering after irreversible actions, and preserving progress over long horizons. Arrows indicate key states before and after execution. These failures can persist even with ICL and expanded budgets. Source:', 'SenseNova 的失败案例：从左到右依次为物理状态验证、不可逆动作后的恢复，以及长时程任务中的进度保持。箭头指向执行前后的关键状态；即使提供 ICL 与扩展预算，仍可能发生这些失败。来源：')} ${inline('[1]')}${tr('.', '。')}</figcaption><dialog class="figure-lightbox" aria-label="Failure cases"><button type="button" data-figure-close aria-label="Close enlarged image">Close ×</button><img src="/assets/astra-report/failure-cases.png" alt="Three categories of SenseNova failure cases"></dialog></figure>`:'';
-        out.push(row(number===6?failureHtml:citeFigure(renderFigure(number, language)), line, 'figure-row')); i++;continue;
+        const rendered = cfg.renderFig(number, language, inline, tr);
+        out.push(row(reportId === 'astra' && number === 6 ? rendered : citeFigure(rendered), line, 'figure-row')); i++;continue;
       }
       if(line===':::video-cases') {
         const body=[];i++;while(i<lines.length&&lines[i].trim()!==':::')body.push(lines[i++]);i++;
-        out.push(row(renderVideoCases(language), '', 'figure-row report-row-wide'));continue;
+        out.push(row(renderVideoCases(language, reportId), '', 'figure-row report-row-wide'));continue;
+      }
+      const fence = line.match(/^```(.*)$/);
+      if (fence) {
+        const lang = fence[1].trim();
+        const codeLines = [];
+        i++;
+        while (i < lines.length && lines[i].trim() !== '```') codeLines.push(lines[i++]);
+        i++;
+        const cls = lang ? ` class="language-${escape(lang)}"` : '';
+        out.push(row(`<pre class="report-code" tabindex="0"><code${cls}>${escape(codeLines.join('\n'))}</code></pre>`, ''));
+        continue;
       }
       const h = line.match(/^(#{2,3})\s+(.+)$/);
       if (h) {
@@ -120,24 +190,23 @@ export function renderReport(post, { languageSwitch = '' } = {}) {
         const ls=[];while(i<lines.length&&/^[-*] /.test(lines[i].trim()))ls.push(lines[i++].trim().slice(2));
         out.push(row(`<ul>${ls.map(s=>`<li>${inline(s)}</li>`).join('')}</ul>`,ls.join('\n')));continue;
       }
+      if(/^\d+\.\s+/.test(line)) {
+        const ls=[];while(i<lines.length&&/^\d+\.\s+/.test(lines[i].trim()))ls.push(lines[i++].trim().replace(/^\d+\.\s+/,''));
+        out.push(row(`<ol>${ls.map(s=>`<li>${inline(s)}</li>`).join('')}</ol>`,ls.join('\n')));continue;
+      }
       if(line.startsWith(':::')) throw new Error(`Unknown report directive: ${line}`);
       const p=[];
-      while(i<lines.length&&lines[i].trim()&&!/^(#{2,3} |:::|\|)/.test(lines[i]))p.push(lines[i++].trim());
+      while(i<lines.length&&lines[i].trim()&&!/^(#{2,3} |:::|\||```|[-*] |\d+\.\s+)/.test(lines[i]))p.push(lines[i++].trim());
       const raw=p.join(' ');
       out.push(row(['【WIP】', '[WIP]'].includes(raw)?`<div class="wip-marker">${tr('WIP · This section retains the current outline and will be expanded.', 'WIP · 本节保留当前提纲，后续继续补充。')}</div>`:`<p>${inline(raw)}</p>`,raw));
     }
     return out.join('\n');
   }
   const body=renderBlocks(post.body);
-  const bibtex = `@misc{cao2026astrarobotics,
-  author = {Cao, Yuchen},
-  title = {{${englishReportTitle}}},
-  year = {2026},
-  month = oct,
-  date = {${post.date}},
-  url = {https://yuchen-cao.github.io${post.url || (isEnglish ? '/writing/astra-robotics-en/' : '/writing/astra-robotics/')}}
-}`;
+  const canonicalUrl = post.url || (isEnglish ? '/writing/astra-robotics-en/' : '/writing/astra-robotics/');
+  const bibtex = cfg.bibtex({ date: post.date, url: canonicalUrl });
   const articleCitation = `<section id="cite-this-article" class="report-cite" aria-labelledby="cite-this-article-title"><div class="bibtex-heading"><div><span class="figure-kicker">BIBTEX</span><h2 id="cite-this-article-title">Cite this article</h2></div><div class="bibtex-copy"><span class="bibtex-copy-status" data-bibtex-status role="status" aria-live="polite"></span><button type="button" data-copy-bibtex aria-controls="article-bibtex" aria-label="${tr('Copy this article’s BibTeX citation', '复制本文 BibTeX')}" hidden>${tr('Copy', '复制')}</button></div></div><pre tabindex="0" aria-label="${tr('BibTeX citation for this article', '本文 BibTeX 引用')}"><code id="article-bibtex">${escape(bibtex)}</code></pre></section>`;
   const bibliography=Object.entries(refs).filter(([n])=>backrefs[n]).map(([n,r])=>`<li id="ref-${n}"><span class="reference-index">${n}</span><div>${escape(r.authors || r.short).replace(/\.$/,'')}. <a href="${escape(r.url)}" target="_blank" rel="noopener">${escape(r.title)} <span class="reference-external" aria-hidden="true">↗</span></a>. ${escape(r.venue || '')}${r.venue?', ':''}${escape(r.year||'2026')}. <span class="reference-backlinks">${backrefs[n].map((id,i)=>`<a href="#${id}" aria-label="${tr(`Return to citation ${n}, occurrence ${i+1}`, `返回引用 ${n}，第 ${i+1} 处`)}">${tr('Text', '正文')}${backrefs[n].length>1?i+1:''}</a>`).join(' ')}</span></div></li>`).join('');
-  return `<div class="report" lang="${language}"><aside class="report-toc"><a class="toc-home" href="${isEnglish ? '/en/writing/' : '/writing/'}">← Research notes</a><p class="toc-label">IN THIS ESSAY</p><nav aria-label="${tr('Article navigation', '文章导航')}"><a href="#takeaways">Key takeaways</a>${toc.map(t=>`<a href="#${t.id}" class="toc-level-${t.level}">${escape(t.label)}</a>`).join('')}<a href="#references">References</a><a href="#cite-this-article">Cite this article</a></nav><div class="reading-progress"><span>READING PROGRESS</span><div><i></i></div></div></aside><div class="report-body"><header class="report-row report-hero" id="report-top"><div class="report-content"><div class="report-eyebrow">RESEARCH ESSAY <span>·</span> EMBODIED INTELLIGENCE</div><h1>${tr('Astra’s Robotics Exam<span>How Close Are General-Purpose Models<br class="desktop-break"> to Becoming Robot Brains?</span>', 'Astra Robotics 大考<span>大模型离真正的机器人大脑<br class="desktop-break">还有多远？</span>')}</h1>${languageSwitch}<p class="report-deck">${escape(post.description)}</p><div class="report-byline"><time datetime="${post.date}">${escape(post.date.replaceAll('-', '.'))}</time><span>${escape(post.readingTime)}</span></div><div class="source-chips"><a href="${refs[1].url}">01 SenseNova ↗</a><a href="${refs[2].url}">02 Galbot ↗</a><a href="${refs[3].url}">03 Astranomy ↗</a></div></div></header>${body}${row(`<section id="references" class="report-references"><span class="figure-kicker">SOURCES & FURTHER READING</span><h2>References</h2><ol>${bibliography}</ol></section>`)}${row(articleCitation)}<footer class="report-end"><a href="#report-top">${tr('Back to top', '回到顶部')} ↑</a></footer></div></div><script src="/assets/report.js" defer></script><script src="/assets/report-figures.js" defer></script><script src="/assets/report-cases.js" defer></script>`;
+  const chipsHtml = cfg.sourceChips(refs, isEnglish).map(c => `<a href="${escape(c.url)}">${escape(c.label)}</a>`).join('');
+  return `<div class="report" lang="${language}"><aside class="report-toc"><a class="toc-home" href="${isEnglish ? '/en/writing/' : '/writing/'}">← Research notes</a><p class="toc-label">IN THIS ESSAY</p><nav aria-label="${tr('Article navigation', '文章导航')}"><a href="#takeaways">Key takeaways</a>${toc.map(t=>`<a href="#${t.id}" class="toc-level-${t.level}">${escape(t.label)}</a>`).join('')}<a href="#references">References</a><a href="#cite-this-article">Cite this article</a></nav><div class="reading-progress"><span>READING PROGRESS</span><div><i></i></div></div></aside><div class="report-body"><header class="report-row report-hero" id="report-top"><div class="report-content"><div class="report-eyebrow">${cfg.eyebrow}</div><h1>${cfg.heroTitle(tr)}</h1>${languageSwitch}<p class="report-deck">${escape(post.description)}</p><div class="report-byline"><time datetime="${post.date}">${escape(post.date.replaceAll('-', '.'))}</time><span>${escape(post.readingTime)}</span></div><div class="source-chips">${chipsHtml}</div></div></header>${body}${row(`<section id="references" class="report-references"><span class="figure-kicker">SOURCES & FURTHER READING</span><h2>References</h2><ol>${bibliography}</ol></section>`)}${row(articleCitation)}<footer class="report-end"><a href="#report-top">${tr('Back to top', '回到顶部')} ↑</a></footer></div></div><script src="/assets/report.js" defer></script><script src="/assets/report-figures.js" defer></script><script src="/assets/report-cases.js" defer></script>`;
 }

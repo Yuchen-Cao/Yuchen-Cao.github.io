@@ -1,0 +1,98 @@
+[
+  {
+    "id": "task-16",
+    "title": "Task 16 · 叠放前碗到中碗",
+    "subtitle": "stack the black bowl at the front on the black bowl in the middle — 几何标定把 622 步压缩到 200 步",
+    "cards": [
+      {
+        "strategy": "Baseline API",
+        "file": "task16_baseline.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "25 dec · 25 API · 0 Py · 622 steps · 131.9k tok · 581.4s",
+        "comment": "缺少空间尺度和偏移换算，反复在碗沿试夹（D05 才勉强换到左侧沿）；放碗时仅凭两碗轮廓重合判断，前碗斜挂在中碗边缘即在步 622 误报 done。"
+      },
+      {
+        "strategy": "+Geometry",
+        "file": "task16_geometry.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "8 dec · 8 API · 0 Py · 228 steps · 37.5k tok · 185.9s",
+        "comment": "拿到 eef_pixel_shift 与坐标convention 后不再盲猜轴向：D00–D03 稳抓近侧碗沿，D06 直接算好向中间碗中心平移并保持夹持偏置，步 228 一次性叠稳。"
+      },
+      {
+        "strategy": "+Geometry + Python",
+        "file": "task16_geometry_code.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "7 dec · 10 API · 3 Py · 200 steps · 52.5k tok · 178.0s",
+        "comment": "D00 用 ray-plane 求交算出前碗 [0.1225, 0.1746, 0.953] 与中碗 [-0.0556, 0.2038, 0.953]，D01 用新腕图复核（射线距 1.18 mm），比几何组再省 1 步决策，总耗时全组最短。"
+      }
+    ],
+    "reflection": "Task 16 展示了“几何标定”最立竿见影的价值：一旦模型能把像素位移映射到世界米制，抓碗、抬升、对心不再靠几十轮试探修正，决策数直接从 25 降到 7–8 次，Token 也从 131.9k 降到 37.5k–52.5k。"
+  },
+  {
+    "id": "task-03",
+    "title": "Task 03 · 黄油放入上层抽屉并关上",
+    "subtitle": "put the butter at the back in the top drawer of the cabinet and close it — 3× 腕图识别 + 5× 验缝止损",
+    "cards": [
+      {
+        "strategy": "Baseline API",
+        "file": "task03_baseline.mp4",
+        "badge": "STEP LIMIT",
+        "badgeTone": "fail",
+        "metrics": "49 dec · 49 API · 0 Py · 900 steps · 429.6k tok · 822.3s",
+        "comment": "来回试错消耗了 49 次决策与 42.9 万 token；到第 852 步才刚把黄油放下，最后推合抽屉时耗尽 900 步上限失败。"
+      },
+      {
+        "strategy": "+Geometry",
+        "file": "task03_geometry.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "18 dec · 18 API · 0 Py · 483 steps · 111.8k tok · 390.5s",
+        "comment": "虽然顺利夹起并放进黄油，但最后关抽屉两次推到 y≈-0.115 m 受阻停滞；在 256×256 原图中前板看似已和下层齐平，于步 483 误报 done。"
+      },
+      {
+        "strategy": "+Geometry + Python",
+        "file": "task03_geometry_code.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "14 dec · 22 API · 8 Py · 397 steps · 159.5k tok · 358.8s",
+        "comment": "D00 先把腕图左上角放大 3× 辨认后排黄油并三角测量 [-0.1070, 0.1761, 0.9190]；推抽屉卡住后，D12 用 5× crop 看清把手仍突出且缝中露出橙色包装，拒绝误报并翻转腕角从正面推合。"
+      }
+    ],
+    "reflection": "这题打破了一个常见误区——“关抽屉只是执行力问题”。实际上，加几何组在步 483 已经有足够预算却还是误判，关键差在 D12 那次 5× 局部裁剪：让模型亲眼看到那条几像素宽的缝隙，触发了策略切换（roll 3.13 → 2.05 rad）。"
+  },
+  {
+    "id": "task-40",
+    "title": "Task 40 · 平底锅放上柜内层板",
+    "subtitle": "put the frying pan on the cabinet shelf — 暗处提亮裁剪与重投影高度校准",
+    "cards": [
+      {
+        "strategy": "Baseline API",
+        "file": "task40_baseline.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "19 dec · 19 API · 0 Py · 394 steps · 79.8k tok · 361.6s",
+        "comment": "柜内阴影太暗加上缺乏垂直尺度，模型直接沿桌面高度把煎锅推进了层板下方的底格，在步 394 误报完成。"
+      },
+      {
+        "strategy": "+Geometry",
+        "file": "task40_geometry.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "23 dec · 23 API · 0 Py · 603 steps · 160.8k tok · 525.8s",
+        "comment": "虽然有几何标定，但无法确认暗处中层板的准确 Z 高度；模型过度抬升至 z≈1.18 m，把煎锅放在了柜子最顶面上（step 603 false_done）。"
+      },
+      {
+        "strategy": "+Geometry + Python",
+        "file": "task40_geometry_code.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "6 dec · 15 API · 9 Py · 175 steps · 87.7k tok · 196.8s",
+        "comment": "D04 在遇到 ImageEnhance ImportError 后改用 NumPy ×4 提亮裁剪，并用 project() 扫描不同 z 的像素落点；D05 再用 gamma 0.44 校正与射线求交算出 z≈1.027 m，仅 6 步决策（175 步）稳妥推进柜内层板。"
+      }
+    ],
+    "reflection": "Task 40 是“只有几何还不够、必须上 Python 主动感知”的最典型案例：没有提亮裁剪前，默认组往底下塞、几何组往顶上放；一旦把暗部对比度拉出来并用 project() 叠到图像上核对高度，复杂空间放置直接收敛到 6 次决策。"
+  }
+]

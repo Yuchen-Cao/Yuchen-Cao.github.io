@@ -1,0 +1,39 @@
+[
+  {
+    "match": "enabling optional Python, image-cropping, and geometry tools inside a persistent Codex session",
+    "kind": "Astranomy Baseline",
+    "text": "Astranomy §3.2.1: with tools enabled, Astra invoked Python in all 150 episodes (19.7 calls/episode on average), yet success shifted only from 86.0% (129/150) to 88.0% (132/150).",
+    "url": "https://research.nvidia.com/labs/srl/projects/astranomy/#tool-call"
+  },
+  {
+    "match": "every arm runs inside a stripped, deterministic bare-API control loop",
+    "kind": "Controlled Protocol",
+    "text": "All three arms share identical `init_state=10` initializations, seeds, and `OSC_POSE` SE(3) interpolation; `check_success()` evaluates every 20 Hz step independently and terminates on success.",
+    "url": "https://yuchen-cao.github.io/writing/astra-robotics-en/"
+  },
+  {
+    "match": "contains zero object ground-truth coordinates, depth maps, or contact flags",
+    "kind": "No Oracle Leakage",
+    "text": "Fields like `finger_pad_centers_world_m` and `camera_to_world_R_opengl` come strictly from static mounts and joint-encoder FK. Object poses remain hidden inside the simulator."
+  },
+  {
+    "match": "Across all 90 tasks under identical starting states",
+    "kind": "Why false_done Matters",
+    "text": "When the model emits `done` without passing `check_success()`, the episode is logged as `false_done`. In the Baseline arm, 25 of 37 failures (67.6%) are premature `false_done` exits."
+  },
+  {
+    "match": "turns a blind grasp-then-adjust loop into closed-loop metric convergence",
+    "kind": "Closed-Loop Kinematics",
+    "text": "Because `OSC_POSE` executes within `8–40` steps, long motions often stop short of the target. Calibrated geometry puts both `actual_state7` and triangulated targets in the same world meters."
+  },
+  {
+    "match": "On Task 03 and Task 40",
+    "kind": "Token Budget Reality",
+    "text": "Our bare-API collector attaches only current + previous 256×256 RGB pairs (~4 images), averaging 64k–125k tokens/episode—less than 1/300th of Codex Agentic Policy’s 30.9M tokens."
+  },
+  {
+    "match": "Python tools are not an automatic win on every episode",
+    "kind": "Regression Case · Task 73",
+    "text": "On **Task 73** (put book in front compartment of caddy), `+Geometry` succeeded in 9 decisions / 256 steps, whereas `+Geometry + Python` hit `0.76 mm` ray separation (`0.12 / 0.20 px` reprojection error) at step 170 yet left the book perched on the rim and reported `false_done` at step 280."
+  }
+]

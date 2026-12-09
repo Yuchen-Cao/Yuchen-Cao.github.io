@@ -1,0 +1,98 @@
+[
+  {
+    "id": "task-16",
+    "title": "Task 16 · Stack the black bowl",
+    "subtitle": "stack the black bowl at the front on the black bowl in the middle — geometry compresses 622 steps to 200",
+    "cards": [
+      {
+        "strategy": "Baseline API",
+        "file": "task16_baseline.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "25 dec · 25 API · 0 Py · 622 steps · 131.9k tok · 581.4s",
+        "comment": "Without metric pixel scales or frame transforms, Astra spends 25 turns nudging along the rim, then drops the front bowl tilted onto the middle rim and falsely emits done at step 622."
+      },
+      {
+        "strategy": "+Geometry",
+        "file": "task16_geometry.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "8 dec · 8 API · 0 Py · 228 steps · 37.5k tok · 185.9s",
+        "comment": "Grounded by eef_pixel_shift and calibrated axes, it stops guessing directions: grasps the front rim in D00–D03, accounts for the grasp offset when translating to the middle bowl, and succeeds at step 228."
+      },
+      {
+        "strategy": "+Geometry + Python",
+        "file": "task16_geometry_code.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "7 dec · 10 API · 3 Py · 200 steps · 52.5k tok · 178.0s",
+        "comment": "Computes both bowl positions upfront at D00 via ray-plane intersection ([0.1225, 0.1746, 0.953] and [-0.0556, 0.2038, 0.953]), refines the rim with triangulate() at D01 (1.18 mm ray separation), and finishes in 178.0s."
+      }
+    ],
+    "reflection": "Task 16 isolates what calibrated geometry buys before any image manipulation is needed: grounding pixel directions into world meters eliminates blind probing, cutting decisions from 25 to 7–8 and token usage by 60–72%."
+  },
+  {
+    "id": "task-03",
+    "title": "Task 03 · Butter in top drawer",
+    "subtitle": "put the butter at the back in the top drawer of the cabinet and close it — 3× wrist zoom + 5× seam check",
+    "cards": [
+      {
+        "strategy": "Baseline API",
+        "file": "task03_baseline.mp4",
+        "badge": "STEP LIMIT",
+        "badgeTone": "fail",
+        "metrics": "49 dec · 49 API · 0 Py · 900 steps · 429.6k tok · 822.3s",
+        "comment": "Spends 49 decisions and 429.6k tokens fighting direction drift; only releases the butter around step 852 and exhausts the 900-step cap before closing the drawer."
+      },
+      {
+        "strategy": "+Geometry",
+        "file": "task03_geometry.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "18 dec · 18 API · 0 Py · 483 steps · 111.8k tok · 390.5s",
+        "comment": "Picks and places the rear butter cleanly, but stalls twice at y ≈ -0.115 m while pushing the drawer. In the raw 256×256 image the front panel looks flush, causing a false_done at step 483."
+      },
+      {
+        "strategy": "+Geometry + Python",
+        "file": "task03_geometry_code.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "14 dec · 22 API · 8 Py · 397 steps · 159.5k tok · 358.8s",
+        "comment": "Zooms 3× on the wrist view at D00 to disambiguate the rear butter before triangulating [-0.1070, 0.1761, 0.9190]. After pushing stalls at step 334, a 5× seam crop reveals the protruding handle and orange butter edge, triggering a wrist flip (roll 3.13 → 2.05 rad) that closes flush at step 397."
+      }
+    ],
+    "reflection": "This task disproves the idea that closing a drawer fails only due to actuation. With +Geometry, Astra had plenty of budget left at step 483 yet still called done. Seeing the few-pixel gap in the 5× Python crop at D12 is what prevented the false_done and prompted the re-orientation."
+  },
+  {
+    "id": "task-40",
+    "title": "Task 40 · Frying pan on shelf",
+    "subtitle": "put the frying pan on the cabinet shelf — active brightness enhancement & reprojection verification",
+    "cards": [
+      {
+        "strategy": "Baseline API",
+        "file": "task40_baseline.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "19 dec · 19 API · 0 Py · 394 steps · 79.8k tok · 361.6s",
+        "comment": "Lacking vertical metric scale in the shadowed cabinet interior, Astra slides the pan at tabletop height underneath the shelf and calls done at step 394."
+      },
+      {
+        "strategy": "+Geometry",
+        "file": "task40_geometry.mp4",
+        "badge": "FALSE DONE",
+        "badgeTone": "fail",
+        "metrics": "23 dec · 23 API · 0 Py · 603 steps · 160.8k tok · 525.8s",
+        "comment": "Even with calibrated kinematics, the dark shelf boundary stays unreadable at 256×256; Astra over-lifts to z ≈ 1.18 m and sets the pan on the top roof of the cabinet instead of the interior shelf."
+      },
+      {
+        "strategy": "+Geometry + Python",
+        "file": "task40_geometry_code.mp4",
+        "badge": "SUCCESS",
+        "badgeTone": "ok",
+        "metrics": "6 dec · 15 API · 9 Py · 175 steps · 87.7k tok · 196.8s",
+        "comment": "At D04, after PIL.ImageEnhance raises ImportError, Astra switches to NumPy 4× gain + crop and sweeps z with project(). At D05, gamma 0.44 stretching + ray-plane intersection pins the shelf lip at z ≈ 1.027 m, completing placement in 6 decisions (175 steps)."
+      }
+    ],
+    "reflection": "Task 40 is the clearest proof of why Python tools matter when the wrapper is gone: Baseline pushes under the shelf, +Geometry puts the pan on the roof, and only +Geometry + Python pulls the dark shelf geometry out of the shadows and verifies height via reprojection."
+  }
+]

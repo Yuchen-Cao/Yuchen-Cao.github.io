@@ -88,10 +88,17 @@
     document.fonts?.ready.then(queueMargins);
     layoutMargins();
   }
-  const lightbox=report.querySelector('.figure-lightbox');
-  report.querySelector('[data-figure-zoom]')?.addEventListener('click',()=>lightbox.showModal());
-  report.querySelector('[data-figure-close]')?.addEventListener('click',()=>lightbox.close());
-  lightbox?.addEventListener('click',event=>{if(event.target===lightbox)lightbox.close();});
+  report.querySelectorAll('[data-figure-zoom]').forEach(button=>{
+    const scope=button.closest('.lh-zoom-item,figure')||button.parentElement;
+    const targetId=button.getAttribute('data-lightbox-target');
+    const dialog=targetId?document.getElementById(targetId):scope?.querySelector('.figure-lightbox');
+    if(!dialog)return;
+    button.addEventListener('click',()=>dialog.showModal());
+  });
+  report.querySelectorAll('.figure-lightbox').forEach(dialog=>{
+    dialog.querySelector('[data-figure-close]')?.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  });
   const copyButton=report.querySelector('[data-copy-bibtex]');
   const bibtex=report.querySelector('#article-bibtex');
   const copyStatus=report.querySelector('[data-bibtex-status]');
