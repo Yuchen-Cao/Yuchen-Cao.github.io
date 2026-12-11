@@ -89,6 +89,16 @@ for (const slug of ['astra-libero-harness', 'astra-libero-harness-en']) {
   if (!citation || /\p{Script=Han}/u.test(citation) || !citation.includes(`/writing/${slug}/`)) failures.push(`${slug} has an invalid English BibTeX citation`);
 }
 
+for (const slug of ['ai-generated-embodied-environments', 'ai-generated-embodied-environments-en']) {
+  const html = await readFile(path.join(out, 'writing', slug, 'index.html'), 'utf8');
+  const other = slug === 'ai-generated-embodied-environments' ? 'ai-generated-embodied-environments-en' : 'ai-generated-embodied-environments';
+  if (!html.includes(`href="/writing/${other}/"`)) failures.push(`${slug} is missing its translation switch`);
+  for (let n = 1; n <= 8; n++) if (!html.includes(`id="figure-${n}"`)) failures.push(`${slug} is missing figure ${n}`);
+  for (let n = 1; n <= 20; n++) if (!html.includes(`id="ref-${n}"`)) failures.push(`${slug} is missing reference ${n}`);
+  const citation = html.match(/<code id="article-bibtex">([\s\S]*?)<\/code>/)?.[1] || '';
+  if (!citation || /\p{Script=Han}/u.test(citation) || !citation.includes(`/writing/${slug}/`)) failures.push(`${slug} has an invalid English BibTeX citation`);
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);

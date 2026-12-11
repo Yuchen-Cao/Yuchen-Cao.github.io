@@ -16,6 +16,7 @@
   --ef-orange: #f57d26;
   --ef-blue: #3a94c5;
   --ef-purple: #df69ba;
+  --ef-red: #f85552;
   --paper: var(--ef-bg0);
   --paper-raised: var(--ef-bg1);
   --ink: var(--ef-fg);
@@ -55,6 +56,7 @@
   --ef-orange: #e69875;
   --ef-blue: #7fbbb3;
   --ef-purple: #d699b6;
+  --ef-red: #e67e80;
   --muted: var(--ef-grey2);
   --code-muted: var(--ef-grey2);
   --shadow: 0 20px 60px color-mix(in srgb, var(--ef-bg-dim) 40%, transparent);

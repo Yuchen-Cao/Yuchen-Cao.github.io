@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { renderFigure } from './report-figures.mjs';
 import { renderLiberoFigure } from './libero-figures.mjs';
+import { renderEnvGenFigure } from './env-gen-figures.mjs';
 import { renderVideoCases } from './report-cases.mjs';
 import { englishReportTitle } from './report-locales.mjs';
 
@@ -59,6 +60,31 @@ const REPORT_CONFIGS = {
   url = {https://yuchen-cao.github.io${url}}
 }`,
     renderFig: (number, language) => renderLiberoFigure(number, language),
+  },
+  'embodied-envs': {
+    refsPrefix: 'embodied-envs-references',
+    notesPrefix: 'embodied-envs-notes',
+    eyebrow: 'RESEARCH ESSAY <span>·</span> EMBODIED ENVIRONMENTS',
+    takeawaysRange: '01—05',
+    heroTitle: tr => tr('From Topological Mazes to Executable Worlds<span>How Code Is Reshaping Embodied Environments<br class="desktop-break"> and Physics Simulation</span>', '从拓扑迷宫到代码世界<span>AI 如何用代码重塑具身交互环境<br class="desktop-break">与物理仿真？</span>'),
+    sectionLabels: isEnglish => isEnglish
+      ? ['Overview · Why environments bottleneck scale', '01 · Topological text & the asset wall', '02 · Wish-driven blueprints & Real2Sim', '03 · Environments as pure code', '04 · The physics wall & AI-written simulators']
+      : ['Overview · 为什么切入点是环境', '01 · 拓扑文本环境与资产高墙', '02 · 许愿式建图与 Real2Sim', '03 · 用代码生成视觉世界', '04 · 物理失真与下一代仿真器'],
+    sourceChips: (refs) => [
+      { label: '01 Athena-Brain ↗', url: refs[1].url },
+      { label: '02 Argon Robotics ↗', url: refs[5].url },
+      { label: '03 AI Arcade ↗', url: refs[11].url },
+      { label: '04 RoboDojo Audit ↗', url: refs[15].url },
+    ],
+    bibtex: ({ date, url }) => `@misc{cao2026embodied_envs,
+  author = {Cao, Yuchen},
+  title = {{From Topological Mazes to Executable Worlds: How Code Is Reshaping Embodied Environments}},
+  year = {2026},
+  month = dec,
+  date = {${date}},
+  url = {https://yuchen-cao.github.io${url}}
+}`,
+    renderFig: (number, language) => renderEnvGenFigure(number, language),
   },
 };
 

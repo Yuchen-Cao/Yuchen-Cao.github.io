@@ -1,0 +1,43 @@
+[
+  {
+    "match": "Agentic RL（GRPO）",
+    "kind": "Athena-Brain 训练细节",
+    "text": "具身专家阶段先用 4K 步 SFT 轨迹做热启动，再通过 GRPO 在博物馆与超市闭环环境中训练（100 步上限，采用宽松截断策略：允许可恢复的工具语义错误）；训练后的 8B 模型不仅均分升至 58.52%，还在未见过的 ALFWorld 上取得 11.94% → 36.57% 的零样本迁移。",
+    "url": "https://arxiv.org/html/2607.18985v1"
+  },
+  {
+    "match": "渐进式披露说明",
+    "kind": "Meta-Tool 与奖励设计",
+    "text": "在 Museum 环境里，模型初始只见到 `list_skills` 与 `check_skill`；总分 100 分拆为目标完成 60 分、路径效率 30 分（对比 TSP 最短访问序）和信息查询分 10 分，JSON 解析失败则扣 0.1 分。"
+  },
+  {
+    "match": "MansionWorld",
+    "kind": "跨层测试的残酷下降",
+    "text": "MANSION 作者发布了包含超 1,000 栋多楼层建筑的 MansionWorld 数据集。在他们的基准评测里，所有主流模型在四层跨楼层导航与操作任务上成功率全部掉到 0%。",
+    "url": "https://arxiv.org/abs/2603.11554"
+  },
+  {
+    "match": "56% → 75%",
+    "kind": "Real2Sim 的闭环回报",
+    "text": "同一篇 Argon 报告还展示了“单张俯拍图 → 自动构建 MuJoCo 孪生 + 4,500 条域随机化轨迹”把真实桌面 VLA 成功率从 56% 拉到 75%（耗时 35 s → 24 s），并实现了 68 篇控制论文的一键 MuJoCo WASM 网页复现。",
+    "url": "https://developers.googleblog.com/gemini-4-argon-for-robotics/"
+  },
+  {
+    "match": "远古 3D Demoscene",
+    "kind": "压缩与极客传统",
+    "text": "Demoscene 早在 2004–2012 年就出现过 96 KB 的 FPS 原型 *.kkrieger* 以及 4 KB 带音乐的 3D 场景 *Elevated* / *Hartverdrahtet*；如今 Fable 5.2 在 40 行提示词下生成的 *Abyssal Garden* 也仅 96 KB 就能在浏览器跑出 180 FPS。",
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/fable-5-2-creates-an-underwater-world-in-a-browser-in-only-96-kb-40-line-prompt-creates-impressive-demo-that-runs-at-180-fps"
+  },
+  {
+    "match": "Qwen-SVG 的 CodeAudio",
+    "kind": "用代码统一波形",
+    "text": "Qwen-SVG 的 `CodeAudio` 通过基于 MDCT 的 C-DCT 变换把音频切成重叠时间窗，将频域余弦系数写在 `<cosine>` 标签、噪声包络写在 `<band>` 里，再由 JavaScript 实时解码；文中仅用 107 行代码就重构了 73,168 个音频采样点。",
+    "url": "https://qwen.ai/blog?id=qwen-svg"
+  },
+  {
+    "match": "ChronoAgentic",
+    "kind": "可微与模块化物理底座",
+    "text": "底层基础设施也正在向“代码可编程内核”靠拢——例如 NVIDIA Warp / Newton、MuJoCo Warp 与 Genesis 把接触求解和微分内核暴露成 Python 可写模块，让 AI 代理既能生成场景代码，也能逐步参与调优甚至改写物理内核。",
+    "url": "https://arxiv.org/abs/2605.14398"
+  }
+]

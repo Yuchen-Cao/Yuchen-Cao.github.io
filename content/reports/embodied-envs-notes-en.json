@@ -1,0 +1,43 @@
+[
+  {
+    "match": "Agentic RL (GRPO)",
+    "kind": "Athena-Brain Training",
+    "text": "The embodied expert stage warms up on 4K SFT steps before running GRPO in closed-loop Museum and Supermarket environments (100-step cap, relaxed truncation so recoverable skill errors do not abort early). Beyond reaching 58.52% in-domain, zero-shot transfer on unseen ALFWorld jumps from 11.94% to 36.57%.",
+    "url": "https://arxiv.org/html/2607.18985v1"
+  },
+  {
+    "match": "progressive skill disclosure** wrapper",
+    "kind": "Meta-Tool & Reward",
+    "text": "In the Museum environment, agents start with only `list_skills` and `check_skill`. The 100-point score splits into 60 points for targets visited, 30 for path efficiency against an approximate TSP shortest route, and 10 for information-gathering ratio (-0.1 per malformed action)."
+  },
+  {
+    "match": "MansionWorld",
+    "kind": "Multi-Floor Collapse",
+    "text": "MANSION ships MansionWorld with over 1,000 multi-floor buildings. On its 4-floor cross-story navigation and manipulation benchmark, every evaluated frontier model dropped to 0% success.",
+    "url": "https://arxiv.org/abs/2603.11554"
+  },
+  {
+    "match": "56% to 75%",
+    "kind": "Closed-Loop Real2Sim ROI",
+    "text": "In the same report, Argon reconstructs a tabletop from one overhead RGB photo and collects 4,500+ randomized MuJoCo episodes—lifting real-world VLA success from 56% to 75% (35 s → 24 s)—alongside 68 robotics paper reproductions running live in MuJoCo WebAssembly.",
+    "url": "https://developers.googleblog.com/gemini-4-argon-for-robotics/"
+  },
+  {
+    "match": "4 KB or 64 KB executables",
+    "kind": "Compression Heritage",
+    "text": "Between 2004 and 2012, demoscene coders squeezed an FPS prototype (*.kkrieger*) into 96 KB and full 3D worlds with music (*Elevated*, *Hartverdrahtet*) into 4 KB. In 2026, Fable 5.2 regenerated that craft—producing the 96 KB underwater demo *Abyssal Garden* at 180 FPS from a 40-line prompt.",
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/fable-5-2-creates-an-underwater-world-in-a-browser-in-only-96-kb-40-line-prompt-creates-impressive-demo-that-runs-at-180-fps"
+  },
+  {
+    "match": "Qwen-SVG’s CodeAudio",
+    "kind": "Waveforms in XML Tags",
+    "text": "Qwen-SVG’s `CodeAudio` applies C-DCT (based on MDCT) over overlapping time windows, serializing quantized cosine bins inside `<cosine>` elements and noise envelopes inside `<band>` tags; 107 lines of code reconstruct 73,168 audio samples in JavaScript.",
+    "url": "https://qwen.ai/blog?id=qwen-svg"
+  },
+  {
+    "match": "ChronoAgentic",
+    "kind": "Programmable Physics Substrates",
+    "text": "Low-level engines are also shifting toward Python-accessible GPU kernels—via NVIDIA Warp / Newton, MuJoCo Warp, and Genesis—making contact solvers legible and editable to coding agents rather than sealed inside C++ binaries.",
+    "url": "https://arxiv.org/abs/2605.14398"
+  }
+]

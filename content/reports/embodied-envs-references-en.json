@@ -1,0 +1,160 @@
+{
+  "1": {
+    "short": "Li et al.",
+    "title": "Athena-Brain Technical Report: An Efficient Robot Brain for General Intelligence and Embodied Interaction",
+    "url": "https://arxiv.org/abs/2607.18985",
+    "authors": "Jialian Li, Junhong Liu, Yuchen Cao, Weiran Guo, Jiaming Song, Xutao Wang, Yi Zhao, Jiangpin Liu, and Jie Chen",
+    "venue": "arXiv",
+    "year": "2026"
+  },
+  "2": {
+    "short": "Wang et al.",
+    "title": "ScienceWorld: Is your Agent Smarter than a 5th Grader?",
+    "url": "https://aclanthology.org/2022.emnlp-main.775/",
+    "authors": "Ruoyao Wang, Peter Jansen, Marc-Alexandre Côté, and Prithviraj Ammanabrolu",
+    "venue": "EMNLP",
+    "year": "2022"
+  },
+  "3": {
+    "short": "Che et al.",
+    "title": "MANSION: Multi-floor lANguage-to-3D Scene generatIOn for loNg-horizon tasks",
+    "url": "https://arxiv.org/abs/2603.11554",
+    "authors": "Lirong Che, Shuo Wen, Shan Huang, Chuang Wang, Yuzhe Yang, Gregory Dudek, Xueqian Wang, and Jian Su",
+    "venue": "CVPR",
+    "year": "2026"
+  },
+  "4": {
+    "short": "Raistrick et al.",
+    "title": "Infinigen Indoors: Photorealistic Indoor Scenes using Procedural Generation",
+    "url": "https://arxiv.org/abs/2406.11824",
+    "authors": "Alexander Raistrick, Lingjie Mei, Karhan Kayan, David Yan, Yiming Zuo, Beining Han, Hongyu Wen, Meenal Parakh, Stamatis Alexandropoulos, Lahav Lipson, Zeyu Ma, and Jia Deng",
+    "venue": "CVPR",
+    "year": "2024"
+  },
+  "5": {
+    "short": "Google DeepMind",
+    "title": "Gemini 4 Argon for Robotics",
+    "url": "https://developers.googleblog.com/gemini-4-argon-for-robotics/",
+    "authors": "Kanishka Rao",
+    "venue": "Google Developers Blog",
+    "year": "2026"
+  },
+  "6": {
+    "short": "Isola, Phillip",
+    "title": "Robot-Use Agents",
+    "url": "https://web.mit.edu/phillipi/www/writing/robot-use-agents.html",
+    "authors": "Phillip Isola",
+    "venue": "MIT",
+    "year": "2026"
+  },
+  "7": {
+    "short": "Cao, Yuchen",
+    "title": "Beyond Codex: How Embodied Harnesses Actually Use Geometry and Python with Astra",
+    "url": "https://yuchen-cao.github.io/writing/astra-libero-harness-en/",
+    "authors": "Yuchen Cao",
+    "year": "2026"
+  },
+  "8": {
+    "short": "Chu et al.",
+    "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+    "url": "https://arxiv.org/abs/2610.02459",
+    "authors": "Zhaoyang Chu, Earl T. Barr, Claire Le Goues, Peter O'Hearn, Mark Harman, Federica Sarro, and He Ye",
+    "venue": "arXiv",
+    "year": "2026"
+  },
+  "9": {
+    "short": "Song et al.",
+    "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+    "url": "https://arxiv.org/abs/2612.14377",
+    "authors": "Zetian Song, Yijin Wang, Qize Yu, Yue Chen, Minghua He, Wenxuan Song, Hongming Chen, Yan Qin, Lianrui Fan, Haocheng Tang, Lihui Niu, Shiyu Huang, Haoang Li, Ping Luo, Jiaqi Zhang, Siwei Ma, and Wen Gao",
+    "venue": "arXiv",
+    "year": "2026"
+  },
+  "10": {
+    "short": "Sutskever, Ilya",
+    "title": "An Observation on Generalization",
+    "url": "https://simons.berkeley.edu/talks/ilya-sutskever-openai-2023-08-14",
+    "authors": "Ilya Sutskever",
+    "venue": "Simons Institute, UC Berkeley",
+    "year": "2023"
+  },
+  "11": {
+    "short": "AI Arcade",
+    "title": "Fable 5.2 Games Arcade — Play One-Prompt Single-File HTML Games",
+    "url": "https://aiarcade.games/",
+    "authors": "AI Arcade",
+    "year": "2026"
+  },
+  "12": {
+    "short": "Ferreira, Bruno",
+    "title": "Fable 5.2 creates an underwater world in a browser in only 96 KB — 40-line prompt creates impressive demo that runs at 180 FPS",
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/fable-5-2-creates-an-underwater-world-in-a-browser-in-only-96-kb-40-line-prompt-creates-impressive-demo-that-runs-at-180-fps",
+    "authors": "Bruno Ferreira",
+    "venue": "Tom's Hardware",
+    "year": "2026"
+  },
+  "13": {
+    "short": "Baidu ERNIE Multimodal Team",
+    "title": "Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything",
+    "url": "https://huggingface.co/baidu/Unlimited-SVG",
+    "projectUrl": "https://unlimited-svg.github.io/",
+    "authors": "Baidu ERNIE Multimodal Team",
+    "venue": "Hugging Face",
+    "year": "2026"
+  },
+  "14": {
+    "short": "Qwen Team",
+    "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+    "url": "https://qwen.ai/blog?id=qwen-svg",
+    "authors": "Zekai Zhang, Yanran Zhang, Shengming Yin, Kun Yan, Xiao Xu, Dayiheng Liu, Bo Zheng, and Chenfei Wu",
+    "venue": "Qwen Blog",
+    "year": "2026"
+  },
+  "15": {
+    "short": "Peng et al.",
+    "title": "What does RoboDojo really simulate?",
+    "url": "https://p-b-p-b.github.io/blog/2026/what-does-robodojo-really-simulate/",
+    "authors": "Bo Peng, Wenhao Chai, and Zhifei Li",
+    "year": "2026"
+  },
+  "16": {
+    "short": "Wang et al.",
+    "title": "ChronoAgentic: A Code-based Multi-Agent World Simulator for Physically Grounded Simulation Construction",
+    "url": "https://arxiv.org/abs/2605.14398",
+    "authors": "Hongyu Wang, Jingquan Wang, Ashvin Anilkumar, Bocheng Zou, Radu Serban, and Dan Negrut",
+    "venue": "arXiv",
+    "year": "2026"
+  },
+  "17": {
+    "short": "Wang et al.",
+    "title": "Code as Worlds: Agentic Discovery of Executable World Representations for Physical Reasoning",
+    "url": "https://arxiv.org/abs/2608.27549",
+    "authors": "Hanyang Wang, Yimo Cai, Weiliang Chen, Jiawei Chi, Haowen Sun, Qiyu Dai, Yi-Hsin Hung, Xingzhuo Guo, Jinshan Ren, Runmao Yao, Ziwei Liu, Mingsheng Long, Yueqi Duan, Jun Gao, Jiangran Lyu, Fangfu Liu, and Jialong Wu",
+    "venue": "arXiv",
+    "year": "2026"
+  },
+  "18": {
+    "short": "Zhang et al.",
+    "title": "Code2Worlds-2: Physically Plausible Agent Harness for Embodied World Simulation",
+    "url": "https://arxiv.org/abs/2610.17651",
+    "authors": "Haoyu Zhang, Siming Li, Zeyu Zhang, Yi Zhang, Tat-Seng Chua, and Hao Tang",
+    "venue": "arXiv",
+    "year": "2026"
+  },
+  "19": {
+    "short": "Xiong et al.",
+    "title": "Text2Sim: Agentic Physics-Based Simulation Generation with Distilled Expertise",
+    "url": "https://arxiv.org/abs/2609.36593",
+    "authors": "Xiaoyu Xiong, Tsun-Hsuan Wang, Yi-Ling Qiao, Tao Du, and Minchen Li",
+    "venue": "arXiv",
+    "year": "2026"
+  },
+  "20": {
+    "short": "Novikov et al.",
+    "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+    "url": "https://arxiv.org/abs/2506.13131",
+    "authors": "Alexander Novikov, Ngân Vũ, Marvin Eisenberger, Emilien Dupont, Po-Sen Huang, Adam Zsolt Wagner, Sergey Shirobokov, Borislav Kozlovskii, Francisco J. R. Ruiz, Abbas Mehrabian, M. Pawan Kumar, Abigail See, Swarat Chaudhuri, George Holland, Alex Davies, Sebastian Nowozin, Pushmeet Kohli, and Matej Balog",
+    "venue": "Google DeepMind",
+    "year": "2025"
+  }
+}
