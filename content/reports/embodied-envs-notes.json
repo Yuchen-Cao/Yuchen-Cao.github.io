@@ -23,6 +23,11 @@
     "url": "https://developers.googleblog.com/gemini-4-argon-for-robotics/"
   },
   {
+    "match": "把三维世界压缩成一帧一帧的像素潜在变量去拟合",
+    "kind": "个人体感",
+    "text": "语言本来也是高度凝练的压缩器，这个在 [Astranomy](https://research.nvidia.com/labs/srl/projects/astranomy/) 保留文本历史的实验里有佐证。从人类直觉上的体感切入，人的视野范围可能大于 VLM 一帧一帧传入的视觉数据，但很多眼动仪热力图实验显示，人的视觉注意力并没有覆盖全部画面，而是 task-based 的，故而人脑比 VLM 直接输入图片像素有更高效的压缩。"
+  },
+  {
     "match": "远古 3D Demoscene",
     "kind": "压缩与极客传统",
     "text": "Demoscene 早在 2004–2012 年就出现过 96 KB 的 FPS 原型 *.kkrieger* 以及 4 KB 带音乐的 3D 场景 *Elevated* / *Hartverdrahtet*；如今 Fable 5.2 在 40 行提示词下生成的 *Abyssal Garden* 也仅 96 KB 就能在浏览器跑出 180 FPS。",

@@ -4,7 +4,7 @@ date: 2026-12-10
 lang: en
 translationKey: ai-generated-embodied-environments
 reportId: embodied-envs
-description: Tracing a year-long shift in embodied environment design—from topological text worlds for long-horizon LLM navigation, to wish-driven multi-floor Infinigen blueprints and Argon Real2Sim, to pure-code 3D worlds in Fable 5.2, Unlimited-SVG, and Qwen-SVG, and the remaining barrier of heuristic physics simulators.
+description: Tracing a year-long shift in embodied environment design—from topological text worlds for long-horizon LLM navigation, to wish-driven multi-floor Infinigen blueprints and Argon Real2Sim, to pure-code 3D worlds sparked by Fable 5.2, and the remaining barrier of heuristic physics simulators.
 tags: Embodied Intelligence, Agentic Systems
 layout: report
 draft: false
@@ -96,13 +96,13 @@ Yet returning to our main theme: **every environment discussed up to this point 
 
 ## 3 Environments as Pure Code: Autoregression, Demoscene, and Unified Code Modalities
 
-### 3.1 Why Autoregressive Compression Favors Code Worlds
+### 3.1 Standing with Code and Autoregression
 
 For the past several years, "AI-generated visual environments" largely meant either **diffusion video world models** (denoising pixel frames) or **3D asset generators** (producing meshes and UV textures). Advocates of diffusion-based world models routinely argued that autoregressive discrete-token models were structurally incapable of unified multimodal visual generation.
 
-I have stayed firmly in the autoregressive camp—not just out of engineering preference, but because **Ilya Sutskever** laid out the deeper mathematical reason in his August 2023 Simons Institute lecture [10]: **unsupervised learning and next-token prediction are fundamentally compression.** Under Kolmogorov complexity, predicting better means finding a shorter program that captures the shared regularities generating the data.
+Having entered this field from LLM coding, my engineering instinct naturally favors autoregression and code—and makes me viscerally uneasy with the lack of controllability in diffusion models. **Ilya Sutskever**’s August 2023 lecture at UC Berkeley’s Simons Institute [10] offered a far more authoritative intuition and backing for the autoregressive view: **unsupervised learning and next-token prediction are fundamentally compression.** Under Kolmogorov complexity, predicting better means finding a shorter program that captures the shared regularities generating the data.
 
-Viewed through compression theory, fitting noisy frame-by-frame pixel latents is an oddly bloated way to represent a structured 3D world. Writing the governing geometry, shaders, materials, and acoustic synthesis directly as **executable code** gets much closer to true Kolmogorov compression.
+If you accept that the essence of intelligence is compression, a direct corollary follows: **compressing a 3D world into frame-by-frame pixel latents is a remarkably inefficient form of compression**, whereas writing the governing geometry, lighting equations, materials, and acoustic laws directly as **executable code** gets much closer to true Kolmogorov compression.
 
 ### 3.2 Fable 5.2 on AI Arcade: Demoscene Craftsmanship Reborn
 
@@ -118,7 +118,7 @@ Inspect the source code and the mystery disappears: **everything is synthesized 
 - **Materials via procedural noise & shaders:** Container rust, rain-slick asphalt reflections, puddle roughness, and weathered stone are never fetched from PNG texture packs; they emerge from compact procedural noise loops and fragment shaders.
 - **Geometry via parametric math & vertex shaders:** From container ribs and rifle rails to mountain spires and billowing robes animated in the vertex shader, tiny mathematical primitives replace massive static mesh buffers.
 
-Seeing Fable 5.2 pull this off made one thing clear: we had dramatically underestimated how much of the visual and acoustic world fits cleanly inside code.
+Seeing Fable 5.2 pull this off made one thing clear: it turned out we had dramatically underestimated how much of the visual and acoustic world fits cleanly inside code.
 
 ### 3.3 The Industry Converges on Pure-Code Multimodal Generation
 
@@ -131,23 +131,21 @@ Compact, controllable, semantically editable, and orders of magnitude smaller th
 
 ## 4 The Physics Frontier: From RoboDojo’s Cracks to AI-Written Simulators?
 
-### 4.1 Beyond Visuals: The Fragility of Heuristic Physics Engines
-
-Once visuals and scene layout are handled by code, the remaining—and hardest—half of an embodied simulator is **physics**.
+### 4.1 The Unresolved Problem of Simulating Physics
 
 Look closely beneath **MuJoCo** or **Isaac Sim**, and their solvers still rely heavily on **human-engineered heuristics** distilled from classical rigid-body mechanics: soft contact penetration springs, linearized Coulomb friction cones, unmodeled joint compliance, and numerical stabilization shortcuts to keep multi-step rollouts from exploding.
 
-When those heuristics or parameter bindings slip, a simulator silently turns into a visual illusion. In November 2026, Bo Peng, Wenhao Chai, and Zhifei Li published a surgical audit of **RoboDojo** (54 bimanual tasks built on Isaac Sim) [15] that laid bare four independent ways a simulator can lie (Figure 8):
+When those heuristics or parameter bindings slip, a simulator silently turns into a visual illusion. In November 2026, Bo Peng, Wenhao Chai, and Zhifei Li published a surgical audit of **RoboDojo** (54 bimanual tasks built on Isaac Sim) [15] that exposed a surprisingly foolish collection of Sim2Real gaps rooted in physics-engine design (Figure 8):
 
 :::figure 8
 
 Tracing one physical quantity from the real world to the benchmark leaderboard revealed breakages at every link: written friction of `10,000` arrived after engine initialization, leaving **every object in every task running at default `0.5`**; a `3.5×` heavier T-block spun identically to the light one because mass was updated after inertia caching; toy cubes carried the density of osmium (`22,400 kg/m³`) and wrists bent `573°` (`1.6` full turns, tainting half the released demos); switching on a stabilization shortcut caused a pushed bottle to slide *further* at finer `1 ms` steps (`37 mm`) than `4 ms` steps (`28 mm`), while a dropped steel bottle bounced `+14 cm` *higher* than where it was released; and hovering a mallet over a xylophone without touching a bar scored 100%.
 
-### 4.2 Can AI Write a Better Physics Simulator Than Human Heuristics?
+### 4.2 Surely AI-Written Physics Simulators Will Beat Hand-Stacked Heuristics?
 
-If AI can now write multi-floor architectural logic, WebGL shaders, and synthesized audio from scratch, the closing question is unavoidable: **will AI eventually write next-generation physics simulators that outperform human heuristics?**
+If AI can now write multi-floor architectural logic, WebGL shaders, and synthesized audio from scratch, a natural thought follows: **will AI eventually write next-generation physics simulators that outperform human heuristics?**
 
-Checking the state of the field as of December 2026, the honest answer splits cleanly into what already exists and what has not happened yet:
+Checking the literature as of December 2026, people are indeed already trying this—though the frontier foundation labs have stayed quiet, and most of what is out there still looks like toy academic research:
 
 1. **Agents writing and auditing physics simulations in code is already real:** Over the past few months, multiple "Code-as-World" frameworks have moved well beyond visual-only scenes. **ChronoAgentic** [16] pairs planning, coding, visual-analysis, and deterministic physics-check agents to compile prompts into executable PyChrono programs (hitting **82.5%** physical + semantic correctness on PhyWorldBench vs. **52.5%** for the best text-to-video model). Likewise, **Code as Worlds** [17], **Code2Worlds-2** [18], and **Text2Sim** [19] wrap MuJoCo MJCF and Genesis inside simulator-in-the-loop refiner harnesses that inspect penetration depth, collision pairs, contact stability, and joint limits until the dynamics execute physically.
 2. **Automated discovery of solver rules and physical kernels is starting to emerge:** Inside numerical science, DeepMind’s evolutionary coding agent **AlphaEvolve** [20] has already discovered faster matrix algorithms and improved scientific force-field models, while LLM-driven frameworks are beginning to synthesize physics-constrained constitutive material equations directly from experimental stress-strain data. Simultaneously, **MuJoCo Warp**, **NVIDIA Warp / Newton**, and **Genesis** are refactoring rigid-body contact and differentiable physics kernels out of opaque C++ monoliths into readable Python/GPU modules.

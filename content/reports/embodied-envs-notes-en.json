@@ -23,6 +23,11 @@
     "url": "https://developers.googleblog.com/gemini-4-argon-for-robotics/"
   },
   {
+    "match": "compressing a 3D world into frame-by-frame pixel latents",
+    "kind": "Author’s Intuition",
+    "text": "Natural language itself is a highly condensed compressor—something already echoed by [Astranomy](https://research.nvidia.com/labs/srl/projects/astranomy/)’s ablation on retaining text interaction history. From a human intuition standpoint, our raw field of view may actually exceed what a VLM ingests frame by frame, yet eye-tracking heatmap studies consistently show that human visual attention never processes the entire frame uniformly; it is strongly task-based, giving the human brain far more efficient compression than feeding raw image pixels straight into a VLM."
+  },
+  {
     "match": "4 KB or 64 KB executables",
     "kind": "Compression Heritage",
     "text": "Between 2004 and 2012, demoscene coders squeezed an FPS prototype (*.kkrieger*) into 96 KB and full 3D worlds with music (*Elevated*, *Hartverdrahtet*) into 4 KB. In 2026, Fable 5.2 regenerated that craft—producing the 96 KB underwater demo *Abyssal Garden* at 180 FPS from a 40-line prompt.",
