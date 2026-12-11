@@ -66,7 +66,7 @@ const REPORT_CONFIGS = {
     notesPrefix: 'embodied-envs-notes',
     eyebrow: 'RESEARCH ESSAY <span>·</span> EMBODIED ENVIRONMENTS',
     takeawaysRange: '01—05',
-    heroTitle: tr => tr('From Topological Mazes to Executable Worlds<span>How Code Is Reshaping Embodied Environments<br class="desktop-break"> and Physics Simulation</span>', '从拓扑迷宫到代码世界<span>AI 如何用代码重塑具身交互环境<br class="desktop-break">与物理仿真？</span>'),
+    heroTitle: tr => tr('From Topological Mazes to Executable Worlds<span>Reshaping Embodied Environments with Code</span>', '从拓扑迷宫到代码世界<span>用代码重塑具身交互环境</span>'),
     sectionLabels: isEnglish => isEnglish
       ? ['Overview · Why environments bottleneck scale', '01 · Topological text & the asset wall', '02 · Wish-driven blueprints & Real2Sim', '03 · Environments as pure code', '04 · The physics wall & AI-written simulators']
       : ['Overview · 为什么切入点是环境', '01 · 拓扑文本环境与资产高墙', '02 · 许愿式建图与 Real2Sim', '03 · 用代码生成视觉世界', '04 · 物理失真与下一代仿真器'],
@@ -78,7 +78,7 @@ const REPORT_CONFIGS = {
     ],
     bibtex: ({ date, url }) => `@misc{cao2026embodied_envs,
   author = {Cao, Yuchen},
-  title = {{From Topological Mazes to Executable Worlds: How Code Is Reshaping Embodied Environments}},
+  title = {{From Topological Mazes to Executable Worlds: Reshaping Embodied Environments with Code}},
   year = {2026},
   month = dec,
   date = {${date}},

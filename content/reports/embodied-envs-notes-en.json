@@ -1,8 +1,8 @@
 [
   {
     "match": "Agentic RL (GRPO)",
-    "kind": "Athena-Brain Training",
-    "text": "The embodied expert stage warms up on 4K SFT steps before running GRPO in closed-loop Museum and Supermarket environments (100-step cap, relaxed truncation so recoverable skill errors do not abort early). Beyond reaching 58.52% in-domain, zero-shot transfer on unseen ALFWorld jumps from 11.94% to 36.57%.",
+    "kind": "Athena-Brain-8B Results",
+    "text": "Backed by these verifiable text worlds, the embodied expert stage warmed up on 4K SFT steps before GRPO training in closed-loop Museum and Supermarket environments (100-step cap, relaxed truncation): the 8B `Athena-Brain-8B` rose from **6.98%** (SFT) to **58.52%** overall across `E0–E3`—far ahead of same-scale `Qwen3-8B-Thinking` (14.00%) and `RynnBrain-8B` (4.13%), outperforming zero-shot frontier APIs (`Qwen3-Max` 43.3%, `DeepSeek-V4-Pro` 53.3%, `Qwen3.7-Max` 54.1%), while trimming output to **24.25 tokens/step**.",
     "url": "https://arxiv.org/html/2607.18985v1"
   },
   {

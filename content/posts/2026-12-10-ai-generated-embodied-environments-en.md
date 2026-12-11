@@ -1,5 +1,5 @@
 ---
-title: From Topological Mazes to Executable Worlds: How Code Is Reshaping Embodied Environments
+title: From Topological Mazes to Executable Worlds: Reshaping Embodied Environments with Code
 date: 2026-12-10
 lang: en
 translationKey: ai-generated-embodied-environments
@@ -43,7 +43,7 @@ Drawing inspiration from interactive text benchmarks like **ScienceWorld** [2], 
 
 :::figure 1
 
-Training on these verifiable topological environments with Agentic RL (GRPO) produced encouraging gains [1]. Starting from `Athena-SFT` at **6.98%** overall success across `E0–E3`, our compact 8B `Athena-Brain-8B` climbed to **58.52%**—far ahead of same-scale `Qwen3-8B-Thinking` (**14.00%**) and `RynnBrain-8B` (**4.13%**), and outperforming several zero-shot frontier APIs including `Qwen3-Max` (**43.3%**), `DeepSeek-V4-Pro` (**53.3%**), and `Qwen3.7-Max` (**54.1%**) while cutting average output length down to **24.25 tokens per step**.
+From an environment-design standpoint, this verifiable pure-text setup directly follows the logic of Agentic RL—using cheap, high-throughput, programmatically checkable closed-loop worlds to supply clean supervision for long-horizon planning and state tracking [1]. More intriguingly, the long-horizon interaction skills acquired via Agentic RL (GRPO) inside our custom Museum and Supermarket topologies did not stay confined in-domain: they transferred zero-shot to the unseen **ALFWorld** benchmark, lifting success from **11.94%** to **36.57%**.
 
 ### 1.2 How the Topological Museum Environment Separates Early-2026 LLMs
 
