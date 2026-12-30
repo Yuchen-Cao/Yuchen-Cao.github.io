@@ -1,0 +1,102 @@
+<figure id="figure-2" aria-labelledby="mdl-title">
+  <style>
+    #figure-2 .mdl-panel{border:1px solid var(--line-strong);padding:clamp(14px,3vw,26px);border-radius:7px;line-height:1.6;font-size:14px}
+    #figure-2 h4{margin:8px 0 18px;font-size:19px;font-weight:600;line-height:1.4}
+    #figure-2 .mdl-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    #figure-2 .mdl-track{display:flex;overflow:hidden;height:15px;margin:6px 0 16px;border-radius:3px;background:var(--paper-raised)}
+    #figure-2 .mdl-code{background:var(--ef-blue)}
+    #figure-2 .mdl-fix{background:var(--warm)}
+    #figure-2 .mdl-legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;margin-bottom:18px}
+    #figure-2 i{display:inline-block;width:9px;height:9px;margin:0 5px 0 0;border-radius:2px}
+    #figure-2 output,#figure-2 b{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+    #figure-2 .mdl-control{border-top:1px solid var(--line);padding-top:14px;margin-bottom:10px}
+    #figure-2 input{width:100%;accent-color:var(--accent);height:25px;margin:2px 0;cursor:pointer}
+    #figure-2 button{color:var(--ink);background:transparent;font:inherit;font-size:12px;padding:5px 9px;border-radius:5px;border:1px solid var(--line-strong);cursor:pointer}
+    #figure-2 button:hover{background:var(--paper-raised)}
+    #figure-2 .mdl-verdict{background:var(--accent-soft);padding:10px 12px;border-radius:4px;margin-top:14px;font-size:13px}
+    #figure-2 .mdl-small{font-size:12px}
+  </style>
+  <div class="mdl-panel">
+    <span class="figure-kicker">FIG. 02 · MNIST / 10,000</span>
+    <h4 id="mdl-title">给同一万张图发标签，哪版程序更省？</h4>
+    <label class="mdl-line" style="margin:0 0 18px" for="mdl-data">选一组实测结果
+      <select id="mdl-data" style="color:var(--ink);font:inherit;background:var(--paper);border:1px solid var(--line-strong);padding:6px;border-radius:4px">
+        <option value="right">右移 3 格</option><option value="left">左移 3 格</option><option value="up">上移 3 格</option><option value="down">下移 3 格</option><option value="clean">原图</option>
+      </select>
+    </label>
+    <label class="mdl-line" for="mdl-version" style="margin-bottom:18px">预处理
+      <select id="mdl-version" style="color:var(--ink);font:inherit;background:var(--paper);border:1px solid var(--line-strong);padding:6px;border-radius:4px">
+        <option value="four">四行 · 对齐到 14</option><option value="five">五行 · 13.5 加 if</option>
+      </select>
+    </label>
+    <div class="mdl-line"><span>原程序 · <span id="mdl-old-acc">68.21%</span></span><b id="mdl-old-total">20,338 bit</b></div>
+    <div class="mdl-track" aria-hidden="true"><div class="mdl-code" id="mdl-old-blue" style="width:5.6%"></div><div class="mdl-fix" id="mdl-old-orange" style="width:86.85%"></div></div>
+    <div class="mdl-legend"><span><i class="mdl-code"></i>程序 1,232 bit</span><span><i class="mdl-fix"></i>纠错 <span id="mdl-old-cost">19,106</span> bit</span></div>
+    <div class="mdl-line"><span><span id="mdl-which">加上四行</span> · <span id="mdl-acc">95.10%</span></span><b id="mdl-total">6,832 bit</b></div>
+    <div class="mdl-track" aria-hidden="true"><div id="mdl-blue" class="mdl-code" style="width:11.13%"></div><div id="mdl-orange" class="mdl-fix" style="width:19.93%"></div></div>
+    <div class="mdl-legend"><span><i class="mdl-code"></i>程序 <span id="mdl-code">2,448</span> bit</span><span><i class="mdl-fix"></i>纠错 <span id="mdl-extra">4,384</span> bit</span></div>
+    <div class="mdl-control" hidden>
+      <label class="mdl-line" for="mdl-size">程序长度 <output for="mdl-size" id="mdl-size-label">306 B</output></label>
+      <input id="mdl-size" type="range" min="100" max="550" value="306" step="1">
+      <label class="mdl-line" for="mdl-err">错题数 <output for="mdl-err" id="mdl-err-label">490 / 10,000</output></label>
+      <input id="mdl-err" type="range" min="0" max="6000" value="490" step="1">
+      <div class="mdl-line"><button type="button" id="mdl-same">和原程序一样</button><button type="button" id="mdl-reset">恢复实测结果</button></div>
+    </div>
+    <div class="mdl-verdict" role="status">程序多用 1,216 bit，纠错省下 14,722 bit。合计少发 13,506 bit。</div>
+  </div>
+  <figcaption><b>图 2</b>　切换原图或平移图，比较两版预处理。两条横条用同一刻度。拖动滑块可试算其他长度和错题数。双方已有相同的图片、顺序和解码规则。</figcaption>
+  <script>
+    (() => {
+      const panel = document.getElementById('figure-2');
+      const el = name => panel.querySelector('#mdl-' + name);
+      const num = n => n.toLocaleString('en-US');
+      const set = (name, text) => { el(name).textContent = text; };
+      const trials = {right:[3179,628,490],left:[2553,628,489],up:[5434,635,490],down:[4644,610,517],clean:[489,489,489]};
+      const four = () => el('version').value === 'four';
+      const measuredSize = () => four() ? 306 : 345;
+      const pair = () => { const t=trials[el('data').value]; return [t[0],t[four()?2:1]]; };
+      const cost = [14];
+      let places = 0;
+      for (let i=1;i<=6000;i++) {
+        places += Math.log2((10001-i)/i);
+        cost.push(14 + Math.ceil(places) + Math.ceil(i * Math.log2(9)));
+      }
+      const accuracy = m => ((10000-m)/100).toFixed(2)+'%';
+      function delta(v) { return v === 0 ? '不变' : (v > 0 ? '多用 ' : '省下 ') + num(Math.abs(v)) + ' bit'; }
+      function update() {
+        const [old,measured]=pair();
+        const m = Number(el('err').value);
+        const size = Number(el('size').value);
+        const total = cost[m] + size*8;
+        const baseline = 1232 + cost[old];
+        set('old-acc',accuracy(old));
+        set('old-total',num(baseline)+' bit');
+        set('old-cost',num(cost[old]));
+        set('which',size===measuredSize() && m===measured ? (four() ? '加上四行' : '加上五行') : '试算');
+        set('acc',accuracy(m));
+        set('size-label',size+' B');
+        set('err-label',num(m)+' / 10,000');
+        set('code',num(size*8));
+        set('extra',num(cost[m]));
+        set('total',num(total)+' bit');
+        const unit=Math.max(baseline,total)*1.05/100;
+        el('old-blue').style.width=1232/unit+'%';
+        el('old-orange').style.width=cost[old]/unit+'%';
+        el('blue').style.width=size*8/unit+'%';
+        el('orange').style.width=cost[m]/unit+'%';
+        const diff = total-baseline;
+        const verdict = diff === 0 ? '两份一样长' : '合计' + (diff < 0 ? '少发 ' : '多发 ') + num(Math.abs(diff))+' bit';
+        panel.querySelector('.mdl-verdict').textContent = '程序'+delta(size*8-1232)+'，纠错'+delta(cost[m]-cost[old])+'。'+verdict+'。';
+      }
+      function preset(size,m) { el('size').value=size; el('err').value=m; update(); }
+      const reset = () => preset(measuredSize(),pair()[1]);
+      el('same').addEventListener('click',()=>preset(154,pair()[0]));
+      el('reset').addEventListener('click',reset);
+      el('data').addEventListener('change',reset);
+      el('version').addEventListener('change',reset);
+      panel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));
+      panel.querySelector('.mdl-control').hidden=false;
+      reset();
+    })();
+  </script>
+</figure>

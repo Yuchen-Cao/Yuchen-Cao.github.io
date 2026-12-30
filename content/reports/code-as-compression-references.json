@@ -1,0 +1,155 @@
+{
+  "1": {
+    "short": "Zhao et al.",
+    "authors": "Qi Zhao, Yingzhi Lu, Kyle J. Jaquess & Chenglin Zhou",
+    "title": "Utilization of Cues in Action Anticipation in Table Tennis Players",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29638198/",
+    "venue": "Journal of Sports Sciences",
+    "year": 2018
+  },
+  "2": {
+    "short": "Mazzoni & Krakauer",
+    "title": "An Implicit Plan Overrides an Explicit Strategy during Visuomotor Adaptation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16597717/",
+    "venue": "Journal of Neuroscience",
+    "year": 2006
+  },
+  "3": {
+    "short": "Cheng et al.",
+    "title": "Wide & Deep Learning for Recommender Systems",
+    "url": "https://research.google/pubs/wide-deep-learning-for-recommender-systems/",
+    "venue": "DLRS",
+    "year": 2016
+  },
+  "4": {
+    "short": "Covington et al.",
+    "authors": "Paul Covington, Jay Adams & Emre Sargin",
+    "title": "Deep Neural Networks for YouTube Recommendations",
+    "url": "https://research.google.com/pubs/archive/45530.pdf",
+    "venue": "RecSys",
+    "year": 2016
+  },
+  "5": {
+    "short": "Ilya Sutskever",
+    "title": "An Observation on Generalization",
+    "url": "https://www.youtube.com/watch?v=AKMuA_TVz3A",
+    "venue": "Simons Institute",
+    "year": 2023
+  },
+  "6": {
+    "short": "Miles Cranmer",
+    "title": "MNIST in 154 bytes",
+    "url": "https://x.com/MilesCranmer/status/2137236204248764563",
+    "venue": "X",
+    "year": 2026
+  },
+  "7": {
+    "short": "JP Caparas",
+    "title": "An MNIST digit reader that fits in 154 bytes",
+    "url": "https://news.sulat.com/2026/12/28/smallest-mnist-classifier/",
+    "venue": "Sulat",
+    "year": 2026
+  },
+  "8": {
+    "short": "FGNT",
+    "title": "MNIST · Test images and labels",
+    "url": "https://github.com/fgnt/mnist",
+    "venue": "GitHub",
+    "year": "访问于 2026"
+  },
+  "9": {
+    "short": "LeCun et al.",
+    "authors": "Yann LeCun, Corinna Cortes & Christopher J. C. Burges",
+    "title": "The MNIST Database of Handwritten Digits",
+    "url": "https://www.lri.fr/~marc/Master2/MNIST_doc.pdf",
+    "venue": "Dataset documentation",
+    "year": "存档版"
+  },
+  "10": {
+    "short": "Jiayi Weng",
+    "title": "Learning Beyond Gradients",
+    "url": "https://trinkle23897.github.io/learning-beyond-gradients/",
+    "venue": "n+e’s blog",
+    "year": 2026
+  },
+  "11": {
+    "short": "Jiayi Weng",
+    "title": "Beating Neural Nets with Code",
+    "url": "https://trinkle23897.github.io/beating-neural-nets/",
+    "venue": "Appendix · Pen spinning",
+    "year": 2026
+  },
+  "12": {
+    "short": "Miles Cranmer",
+    "title": "Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl",
+    "url": "https://arxiv.org/abs/2305.01582",
+    "venue": "arXiv",
+    "year": 2023
+  },
+  "13": {
+    "short": "Ellis et al.",
+    "authors": "Kevin Ellis et al.",
+    "title": "DreamCoder: Growing Generalizable, Interpretable Knowledge with Wake-Sleep Bayesian Program Learning",
+    "url": "https://arxiv.org/abs/2006.08381",
+    "venue": "arXiv",
+    "year": 2020
+  },
+  "14": {
+    "short": "Peter Grünwald",
+    "title": "A Tutorial Introduction to the Minimum Description Length Principle",
+    "url": "https://arxiv.org/abs/math/0406077",
+    "venue": "arXiv",
+    "year": 2004
+  },
+  "15": {
+    "short": "Ice_teapoy",
+    "title": "题解 P2482 [SDOI2010] 猪国杀",
+    "url": "https://www.luogu.com.cn/article/pdmo97jz",
+    "venue": "洛谷专栏",
+    "year": 2018
+  },
+  "16": {
+    "short": "Brian Westley",
+    "title": "1988/westley — Best layout",
+    "url": "https://www.ioccc.org/1988/westley/index.html",
+    "venue": "IOCCC",
+    "year": 1988
+  },
+  "17": {
+    "short": "Resnick et al.",
+    "title": "GroupLens: An Open Architecture for Collaborative Filtering of Netnews",
+    "url": "https://doi.org/10.1145/192844.192905",
+    "venue": "CSCW",
+    "year": 1994
+  },
+  "18": {
+    "short": "He et al.",
+    "authors": "Xinran He et al.",
+    "title": "Practical Lessons from Predicting Clicks on Ads at Facebook",
+    "url": "https://ai.meta.com/research/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+    "venue": "ADKDD",
+    "year": 2014
+  },
+  "19": {
+    "short": "Jiayi Weng",
+    "title": "Dex5-S 自由转笔 · 原始任务说明与评测条件",
+    "url": "https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/TASK.md",
+    "venue": "Beating Neural Nets with Code",
+    "year": 2026
+  },
+  "20": {
+    "short": "Black et al.",
+    "authors": "Kevin Black et al.",
+    "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+    "url": "https://arxiv.org/abs/2410.24164",
+    "venue": "arXiv",
+    "year": 2024
+  },
+  "21": {
+    "short": "scikit-learn",
+    "title": "Log loss, aka logistic loss or cross-entropy loss",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.log_loss.html",
+    "venue": "API reference",
+    "year": "访问于 2026"
+  }
+}
