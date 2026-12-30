@@ -8,6 +8,34 @@ import { englishReportTitle } from './report-locales.mjs';
 const escape = (s = '') => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
 const REPORT_CONFIGS = {
+  'code-as-compression': {
+    refsPrefix: 'code-as-compression-references',
+    notesPrefix: 'code-as-compression-notes',
+    eyebrow: 'RESEARCH ESSAY <span>·</span> HEURISTIC LEARNING',
+    takeawaysRange: '01—02',
+    singleLineTitle: true,
+    heroTitle: () => '关于启发式学习和压缩即智能的思考',
+    sectionLabels: () => ['Intro · Table Tennis', '01 · 从启发式到神经网络', '02 · 从五行改到四行', '03 · 换支粗笔', '04 · 把窍门写成代码', '05 · 我们绕路了吗？'],
+    sourceChips: refs => [
+      { label: '01 Wide & Deep ↗', url: refs[3].url },
+      { label: '02 Ilya Sutskever ↗', url: refs[5].url },
+      { label: '03 Miles Cranmer ↗', url: refs[6].url },
+      { label: '04 Jiayi Weng ↗', url: refs[11].url },
+    ],
+    bibtex: ({ date, url }) => `@misc{cao2026codeascompression,
+  author = {Cao, Yuchen},
+  title = {{关于启发式学习和压缩即智能的思考}},
+  year = {2026},
+  month = dec,
+  date = {${date}},
+  url = {https://yuchen-cao.github.io${url}}
+}`,
+    renderFig: n => {
+      const key = {1:'mnist', 2:'figure', 3:'pen'}[n];
+      if (!key) throw new Error('Unknown code-as-compression figure ' + n);
+      return readFileSync(new URL(`../content/reports/code-as-compression-${key}.html`, import.meta.url), 'utf8');
+    },
+  },
   astra: {
     refsPrefix: 'astra-references',
     notesPrefix: 'astra-notes',
@@ -115,6 +143,7 @@ export function renderReport(post, { languageSwitch = '' } = {}) {
   function inline(s) {
     let t = escape(s).replace(/&lt;br\s*\/?&gt;/g, '<br>');
     t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+    if (reportId === 'code-as-compression') t = t.replace(/~~([^~]+)~~/g, '<del>$1</del>');
     t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>');
     t = t.replace(/\[(\d+)\]/g, (_, n) => {
       if (!refs[n]) return `[${n}]`;
@@ -174,7 +203,10 @@ export function renderReport(post, { languageSwitch = '' } = {}) {
       if (line === ':::takeaways') {
         const body=[]; i++; while(i<lines.length && lines[i].trim()!==':::')body.push(lines[i++]); i++;
         const ps=body.join('\n').split(/\n\s*\n/).filter(Boolean);
-        out.push(row(`<section class="takeaways" id="takeaways"><div class="callout-kicker"><span>THE BIG PICTURE</span><span>${cfg.takeawaysRange}</span></div><h2>Key takeaways <span>& insights</span></h2><ol>${ps.map(p=>`<li>${inline(p)}</li>`).join('')}</ol></section>`,body.join('\n')));
+        const takeaway = p => reportId === 'code-as-compression'
+          ? inline(p.trim()).replace(/<strong>/g, '<strong style="display:inline">')
+          : inline(p);
+        out.push(row(`<section class="takeaways" id="takeaways"><div class="callout-kicker"><span>THE BIG PICTURE</span><span>${cfg.takeawaysRange}</span></div><h2>Key takeaways <span>& insights</span></h2><ol>${ps.map(p=>`<li>${takeaway(p)}</li>`).join('')}</ol></section>`,body.join('\n')));
         continue;
       }
       const fig=line.match(/^:::figure (\d+)$/);
@@ -203,8 +235,11 @@ export function renderReport(post, { languageSwitch = '' } = {}) {
         const level=h[1].length;
         let id;
         if(level===2){section++;id=`section-${section}`;seen.clear();toc.push({id,label:sectionLabels[section]||h[2],level:2});}
-        else {id='section-'+(h[2].match(/^\d+\.\d+/)?.[0] || `subheading-${toc.length + 1}`);toc.push({id,label:h[2],level:3});}
-        out.push(row(`<h${level} id="${id}"${level===2?' class="chapter-heading"':''}>${level===2?`<span class="chapter-number">${section===0?'OVERVIEW':String(section).padStart(2,'0')}</span>`:''}${inline(h[2].replace(level===2?/^\d+\s+/:/^$/,''))}</h${level}>`, '', 'heading-row'));i++;continue;
+        else {id='section-'+(h[2].match(/^\d+\.\d+/)?.[0] || `subheading-${toc.length + 1}`);toc.push({id,label:reportId === 'code-as-compression' ? h[2].split('<br>')[0] : h[2],level:3});}
+        const heading = (reportId === 'code-as-compression' ? h[2].replace(/^Intro — /,'') : h[2]).replace(level===2?/^\d+\s+/:/^$/,'');
+        const [label, subtitle] = reportId === 'code-as-compression' ? heading.split('<br>', 2) : [heading];
+        const sub = subtitle ? `<span class="chapter-subtitle" style="display:block;margin-top:6px;font-size:${level===2 ? ".65em" : ".81em"};font-weight:450;line-height:1.55;letter-spacing:0;color:var(--muted)">${inline(subtitle)}</span>` : '';
+        out.push(row(`<h${level} id="${id}"${level===2?' class="chapter-heading"':''}>${level===2?`<span class="chapter-number">${section===0?(reportId==='code-as-compression'?'Intro':'OVERVIEW'):String(section).padStart(2,'0')}</span>`:''}${inline(label)}${sub}</h${level}>`, '', 'heading-row'));i++;continue;
       }
       if(line.startsWith('|')) {
         const rows=[];while(i<lines.length&&lines[i].trim().startsWith('|'))rows.push(lines[i++].trim());
@@ -234,5 +269,5 @@ export function renderReport(post, { languageSwitch = '' } = {}) {
   const articleCitation = `<section id="cite-this-article" class="report-cite" aria-labelledby="cite-this-article-title"><div class="bibtex-heading"><div><span class="figure-kicker">BIBTEX</span><h2 id="cite-this-article-title">Cite this article</h2></div><div class="bibtex-copy"><span class="bibtex-copy-status" data-bibtex-status role="status" aria-live="polite"></span><button type="button" data-copy-bibtex aria-controls="article-bibtex" aria-label="${tr('Copy this article’s BibTeX citation', '复制本文 BibTeX')}" hidden>${tr('Copy', '复制')}</button></div></div><pre tabindex="0" aria-label="${tr('BibTeX citation for this article', '本文 BibTeX 引用')}"><code id="article-bibtex">${escape(bibtex)}</code></pre></section>`;
   const bibliography=Object.entries(refs).filter(([n])=>backrefs[n]).map(([n,r])=>`<li id="ref-${n}"><span class="reference-index">${n}</span><div>${escape(r.authors || r.short).replace(/\.$/,'')}. <a href="${escape(r.url)}" target="_blank" rel="noopener">${escape(r.title)} <span class="reference-external" aria-hidden="true">↗</span></a>. ${escape(r.venue || '')}${r.venue?', ':''}${escape(r.year||'2026')}. <span class="reference-backlinks">${backrefs[n].map((id,i)=>`<a href="#${id}" aria-label="${tr(`Return to citation ${n}, occurrence ${i+1}`, `返回引用 ${n}，第 ${i+1} 处`)}">${tr('Text', '正文')}${backrefs[n].length>1?i+1:''}</a>`).join(' ')}</span></div></li>`).join('');
   const chipsHtml = cfg.sourceChips(refs, isEnglish).map(c => `<a href="${escape(c.url)}">${escape(c.label)}</a>`).join('');
-  return `<div class="report" lang="${language}"><aside class="report-toc"><a class="toc-home" href="${isEnglish ? '/en/writing/' : '/writing/'}">← Research notes</a><p class="toc-label">IN THIS ESSAY</p><nav aria-label="${tr('Article navigation', '文章导航')}"><a href="#takeaways">Key takeaways</a>${toc.map(t=>`<a href="#${t.id}" class="toc-level-${t.level}">${escape(t.label)}</a>`).join('')}<a href="#references">References</a><a href="#cite-this-article">Cite this article</a></nav><div class="reading-progress"><span>READING PROGRESS</span><div><i></i></div></div></aside><div class="report-body"><header class="report-row report-hero" id="report-top"><div class="report-content"><div class="report-eyebrow">${cfg.eyebrow}</div><h1>${cfg.heroTitle(tr)}</h1>${languageSwitch}<p class="report-deck">${escape(post.description)}</p><div class="report-byline"><time datetime="${post.date}">${escape(post.date.replaceAll('-', '.'))}</time><span>${escape(post.readingTime)}</span></div><div class="source-chips">${chipsHtml}</div></div></header>${body}${row(`<section id="references" class="report-references"><span class="figure-kicker">SOURCES & FURTHER READING</span><h2>References</h2><ol>${bibliography}</ol></section>`)}${row(articleCitation)}<footer class="report-end"><a href="#report-top">${tr('Back to top', '回到顶部')} ↑</a></footer></div></div><script src="/assets/report.js" defer></script><script src="/assets/report-figures.js" defer></script><script src="/assets/report-cases.js" defer></script>`;
+  return `<div class="report" lang="${language}"><aside class="report-toc"><a class="toc-home" href="${isEnglish ? '/en/writing/' : '/writing/'}">← Research notes</a><p class="toc-label">IN THIS ESSAY</p><nav aria-label="${tr('Article navigation', '文章导航')}"><a href="#takeaways">Key takeaways</a>${toc.map(t=>`<a href="#${t.id}" class="toc-level-${t.level}">${escape(t.label)}</a>`).join('')}<a href="#references">References</a><a href="#cite-this-article">Cite this article</a></nav><div class="reading-progress"><span>READING PROGRESS</span><div><i></i></div></div></aside><div class="report-body"><header class="report-row report-hero" id="report-top"><div class="report-content"${cfg.singleLineTitle ? ' style="container-type:inline-size"' : ''}><div class="report-eyebrow">${cfg.eyebrow}</div><h1${cfg.singleLineTitle ? ' style="font-size:min(46px,5.8cqi);white-space:nowrap"' : ''}>${cfg.heroTitle(tr)}</h1>${languageSwitch}<p class="report-deck">${escape(post.description)}</p><div class="report-byline"><time datetime="${post.date}">${escape(post.date.replaceAll('-', '.'))}</time><span>${escape(post.readingTime)}</span></div><div class="source-chips">${chipsHtml}</div></div></header>${body}${row(`<section id="references" class="report-references"><span class="figure-kicker">SOURCES & FURTHER READING</span><h2>References</h2><ol>${bibliography}</ol></section>`)}${row(articleCitation)}<footer class="report-end"><a href="#report-top">${tr('Back to top', '回到顶部')} ↑</a></footer></div></div><script src="/assets/report.js" defer></script><script src="/assets/report-figures.js" defer></script><script src="/assets/report-cases.js" defer></script>`;
 }
